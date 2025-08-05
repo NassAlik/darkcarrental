@@ -9,12 +9,7 @@ const ServicesSection = () => {
   return (
     <section className="py-16 sm:py-24 bg-black">
       <div className="max-w-none mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16">
-        {/* Section Header */}
-        <SectionHeader
-          smallText="Nos Services"
-          title="Nos services de location de voiture à Casablanca"
-        />
-
+        
         {/* Services Container with Rounded Edges */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -23,6 +18,12 @@ const ServicesSection = () => {
           viewport={{ once: true }}
           className="mt-16 bg-gray-900/30 backdrop-blur-sm rounded-[3rem] p-8 sm:p-12 lg:p-16 border border-gray-800/50"
         >
+          {/* Section Header */}
+        <SectionHeader
+          smallText="Nos Services"
+          title="Nos services de location de voiture à Casablanca"
+        />
+
           {/* Description Text */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
