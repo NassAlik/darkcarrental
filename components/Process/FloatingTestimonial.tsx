@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Plus } from 'lucide-react';
+import Image from 'next/image';
 import { Testimonial } from '@/data/HowItWorksData';
 
 interface FloatingTestimonialProps {
@@ -39,7 +40,7 @@ const FloatingTestimonial = ({ testimonial }: FloatingTestimonialProps) => {
 
         {/* Main text */}
         <p className="text-white text-sm font-medium mb-4 leading-relaxed">
-          Clients satisfaits à travers le Maroc
+          {testimonial.text}
         </p>
 
         {/* Avatars row */}
@@ -54,10 +55,23 @@ const FloatingTestimonial = ({ testimonial }: FloatingTestimonialProps) => {
                 viewport={{ once: true }}
                 className="relative"
               >
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 border-2 border-white flex items-center justify-center">
-                  <span className="text-white text-xs font-bold">
-                    {String.fromCharCode(65 + index)}
-                  </span>
+                <div className="w-8 h-8 rounded-full border-2 border-white overflow-hidden bg-gray-300">
+                  <Image
+                    src={avatar}
+                    alt={`Client ${index + 1}`}
+                    width={32}
+                    height={32}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      // Fallback to gradient background with letter if image fails to load
+                      const target = e.target as HTMLImageElement;
+                      target.style.display = 'none';
+                      const parent = target.parentElement;
+                      if (parent) {
+                        parent.innerHTML = `<span class="text-white text-xs font-bold flex items-center justify-center w-full h-full bg-gradient-to-br from-blue-400 to-blue-600">${String.fromCharCode(65 + index)}</span>`;
+                      }
+                    }}
+                  />
                 </div>
               </motion.div>
             ))}

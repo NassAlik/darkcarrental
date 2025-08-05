@@ -37,12 +37,12 @@ export const faqSteps: FAQStep[] = [
 
 export const testimonialData: Testimonial = {
   id: '1',
-  text: '+ 5,000 Clients satisfaits à travers le Maroc',
+  text: 'Clients satisfaits à travers le Maroc',
   count: '5,000',
   avatars: [
-    '/categories/category1.jpg',
-    '/categories/category2.jpg', 
-    '/categories/category3.jpg',
-    '/categories/category4.jpg'
+    '/avatar/avatar1.jpeg',
+    '/avatar/avatar2.jpeg', // Fixed the double slash
+    '/avatar/avatar3.jpeg',
+    '/avatar/avatar4.jpeg'
   ]
 };

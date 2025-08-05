@@ -29,96 +29,21 @@ const Faq = () => {
           <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5" />
           
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            {/* Left Side - Car Image with Geometric Shapes */}
+            {/* Left Side - Simple Car Image */}
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className="relative"
+              className="relative flex items-center justify-center"
             >
-              {/* Background Geometric Shapes */}
-              <div className="relative aspect-square max-w-2xl mx-auto">
-                {/* Triangle Shape */}
-                <motion.div
-                  animate={{ 
-                    rotate: [0, 5, -5, 0],
-                    scale: [1, 1.05, 0.95, 1]
-                  }}
-                  transition={{ 
-                    duration: 8,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                  className="absolute top-0 left-0 w-72 h-72 bg-gradient-to-br from-blue-500/20 to-blue-600/30 rounded-3xl transform rotate-12 backdrop-blur-sm"
-                  style={{
-                    clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)'
-                  }}
-                />
-
-                {/* Rectangle Shape */}
-                <motion.div
-                  animate={{ 
-                    rotate: [0, -3, 3, 0],
-                    scale: [1, 0.98, 1.02, 1]
-                  }}
-                  transition={{ 
-                    duration: 10,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: 1
-                  }}
-                  className="absolute bottom-0 right-0 w-80 h-64 bg-gradient-to-tr from-purple-500/20 to-blue-500/30 rounded-3xl transform -rotate-12 backdrop-blur-sm"
-                />
-
-                {/* Car Image */}
-                <motion.div
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 0.3 }}
-                  viewport={{ once: true }}
-                  className="relative z-10 flex items-center justify-center h-full"
-                >
-                  <div className="relative w-full max-w-lg">
-                    <Image
-                      src="/images/mercedes-car.png"
-                      alt="Mercedes Car"
-                      width={600}
-                      height={400}
-                      className="w-full h-auto object-contain filter drop-shadow-2xl"
-                    />
-                    
-                    {/* Car Glow Effect */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 via-transparent to-purple-500/20 blur-3xl scale-110 -z-10" />
-                  </div>
-                </motion.div>
-
-                {/* Floating Particles */}
-                <motion.div
-                  animate={{ 
-                    y: [-10, 10, -10],
-                    opacity: [0.5, 1, 0.5]
-                  }}
-                  transition={{ 
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                  className="absolute top-20 right-10 w-3 h-3 bg-blue-400 rounded-full"
-                />
-                
-                <motion.div
-                  animate={{ 
-                    y: [10, -10, 10],
-                    opacity: [0.3, 0.8, 0.3]
-                  }}
-                  transition={{ 
-                    duration: 6,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: 2
-                  }}
-                  className="absolute bottom-32 left-8 w-2 h-2 bg-purple-400 rounded-full"
+              <div className="relative w-full max-w-lg">
+                <Image
+                  src="/cars/touareg.png"
+                  alt="Mercedes Car"
+                  width={600}
+                  height={400}
+                  className="w-full h-auto object-contain"
                 />
               </div>
             </motion.div>
