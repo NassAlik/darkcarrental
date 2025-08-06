@@ -76,7 +76,7 @@ export default function CarsPageClient({
       {/* Results Section */}
       <section className="relative px-4 sm:px-6 lg:px-8 py-16">
         <div className="max-w-7xl mx-auto">
-          {/* Results Header */}
+          {/* Results Header - Simplified without sort dropdown */}
           <div className="flex items-center justify-between mb-8">
             <div>
               <h2 className="text-2xl font-bold text-white mb-2">
@@ -98,16 +98,6 @@ export default function CarsPageClient({
                   </>
                 )}
               </p>
-            </div>
-
-            {/* Sort options (future enhancement) */}
-            <div className="hidden md:block">
-              <select className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="default">Trier par défaut</option>
-                <option value="price-asc">Prix croissant</option>
-                <option value="price-desc">Prix décroissant</option>
-                <option value="name">Nom A-Z</option>
-              </select>
             </div>
           </div>
 
@@ -187,7 +177,7 @@ export default function CarsPageClient({
           <div className="max-w-4xl mx-auto text-center">
             <div className="bg-gradient-to-r from-blue-600/20 to-purple-600/20 backdrop-blur-sm rounded-3xl p-8 sm:p-12 border border-gray-800">
               <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                Besoin daide pour choisir ?
+                Besoin d aide pour choisir ?
               </h2>
               <p className="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
                 Notre équipe est là pour vous conseiller et vous aider à trouver 

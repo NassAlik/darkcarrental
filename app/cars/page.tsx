@@ -10,14 +10,17 @@ export const metadata: Metadata = {
 };
 
 interface CarsPageProps {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-export default function CarsPage({ searchParams }: CarsPageProps) {
+export default async function CarsPage({ searchParams }: CarsPageProps) {
+  // Await the searchParams Promise
+  const resolvedSearchParams = await searchParams;
+  
   // Convert Next.js searchParams to URLSearchParams for our helper function
   const urlSearchParams = new URLSearchParams();
   
-  Object.entries(searchParams).forEach(([key, value]) => {
+  Object.entries(resolvedSearchParams).forEach(([key, value]) => {
     if (value !== undefined) {
       if (Array.isArray(value)) {
         urlSearchParams.set(key, value.join(','));

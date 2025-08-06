@@ -20,7 +20,9 @@ export async function generateMetadata({
 }: { 
   params: { slug: string } 
 }): Promise<Metadata> {
-  const car = getCarBySlug(params.slug);
+  const resolvedParams = await params;
+  const car = getCarBySlug(resolvedParams.slug);
+  
   
   if (!car) {
     return {
@@ -46,8 +48,10 @@ interface CarDetailPageProps {
   };
 }
 
-export default function CarDetailPage({ params }: CarDetailPageProps) {
-  const car = getCarBySlug(params.slug);
+export default async  function CarDetailPage({ params }: CarDetailPageProps) {
+  
+  const resolvedParams = await params;
+  const car = getCarBySlug(resolvedParams.slug);
 
   // If car not found, show 404
   if (!car) {

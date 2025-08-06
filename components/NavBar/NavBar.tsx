@@ -15,10 +15,12 @@ const Navbar = () => {
       href: '/cars', 
       hasDropdown: true,
       dropdownItems: [
-        { name: 'Voitures économiques', href: '/cars?categories=Citadines+economique' },
-        { name: 'Voitures de luxe', href: '/cars' },
+        { name: 'Toutes les voitures', href: '/cars' },
+        { name: 'Berlines premium', href: '/cars?categories=Berlines+premium' },
+        { name: 'Voitures de luxe', href: '/cars?categories=Voitures+de+luxe' },
+        { name: 'Voitures compactes', href: '/cars?categories=Voitures+compactes' },
         { name: 'SUV', href: '/cars?categories=SUV+%2F+4x4' },
-        { name: 'Voitures familiales', href: '/cars' },
+        { name: 'Voitures économiques', href: '/cars?categories=Citadines+economique' },
       ]
     },
     { name: 'Tarifs', href: '/tarifs', hasDropdown: false },
