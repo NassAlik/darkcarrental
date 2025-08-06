@@ -12,17 +12,17 @@ const Navbar = () => {
     { name: 'Accueil', href: '/', hasDropdown: false },
     { 
       name: 'Nos voitures', 
-      href: '/voitures', 
+      href: '/cars', 
       hasDropdown: true,
       dropdownItems: [
-        { name: 'Voitures économiques', href: '/voitures/economiques' },
-        { name: 'Voitures de luxe', href: '/voitures/luxe' },
-        { name: 'SUV', href: '/voitures/suv' },
-        { name: 'Voitures familiales', href: '/voitures/familiales' },
+        { name: 'Voitures économiques', href: '/cars?categories=Citadines+economique' },
+        { name: 'Voitures de luxe', href: '/cars' },
+        { name: 'SUV', href: '/cars?categories=SUV+%2F+4x4' },
+        { name: 'Voitures familiales', href: '/cars' },
       ]
     },
     { name: 'Tarifs', href: '/tarifs', hasDropdown: false },
-    { name: 'À propos', href: '/a-propos', hasDropdown: false },
+    { name: 'À propos', href: '/about', hasDropdown: false },
     { name: 'FAQ', href: '/faq', hasDropdown: false },
     { name: 'Contact', href: '/contact', hasDropdown: false },
   ];
