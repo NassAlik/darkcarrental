@@ -14,7 +14,7 @@ export const carCategoryCards: CarCategoryCard[] = [
     title: 'SUV & 4x4',
     description: 'Confort et puissance pour tous types de trajets',
     image: '/categories/category1.jpg',
-    href: '/cars/suv-4x4',
+    href: '/cars?categories=SUV+%2F+4x4',
     gradient: 'from-orange-500/20 to-red-500/20'
   },
   {
@@ -22,7 +22,7 @@ export const carCategoryCards: CarCategoryCard[] = [
     title: 'Citadines',
     description: 'Compactes, économiques et pratiques en ville',
     image: '/categories/category2.jpg',
-    href: '/cars/citadines',
+    href: '/cars?categories=Citadines+economique',
     gradient: 'from-gray-500/20 to-gray-700/20'
   },
   {
@@ -30,7 +30,7 @@ export const carCategoryCards: CarCategoryCard[] = [
     title: 'Berlines',
     description: 'Élégance et confort pour vos déplacements pros',
     image: '/categories/category3.jpg',
-    href: '/cars/berlines',
+    href: '/cars?categories=Berlines+premium',
     gradient: 'from-blue-500/20 to-blue-700/20'
   },
   {
@@ -38,7 +38,7 @@ export const carCategoryCards: CarCategoryCard[] = [
     title: 'Voitures de luxe',
     description: 'Une expérience de conduite exceptionnelle',
     image: '/categories/category4.jpg',
-    href: '/cars/luxury',
+    href: '/cars?categories=Voitures+de+luxe',
     gradient: 'from-teal-500/20 to-cyan-600/20'
   }
 ];

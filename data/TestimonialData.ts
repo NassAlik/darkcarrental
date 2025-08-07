@@ -12,7 +12,7 @@ export const testimonialData: TestimonialItem[] = [
     id: '1',
     rating: 5,
     review: 'Excellente expérience client. Le service WhatsApp est super réactif, j\'ai pu tout réserver en quelques minutes',
-    name: 'Mehdi R.',
+    name: 'Hiba R.',
     title: 'Client fidèle de Rabat',
     avatar: '/avatar/avatar1.jpeg'
   },
