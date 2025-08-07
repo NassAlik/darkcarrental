@@ -14,15 +14,17 @@ export async function generateStaticParams() {
   }));
 }
 
-// Generate metadata for each car page
+// Updated interface for Next.js 15
+interface CarDetailPageProps {
+  params: Promise<{ slug: string }>;
+}
+
+// Generate metadata for each car page - Fixed parameter type
 export async function generateMetadata({ 
   params 
-}: { 
-  params: { slug: string } 
-}): Promise<Metadata> {
+}: CarDetailPageProps): Promise<Metadata> {
   const resolvedParams = await params;
   const car = getCarBySlug(resolvedParams.slug);
-  
   
   if (!car) {
     return {
@@ -42,14 +44,7 @@ export async function generateMetadata({
   };
 }
 
-interface CarDetailPageProps {
-  params: {
-    slug: string;
-  };
-}
-
-export default async  function CarDetailPage({ params }: CarDetailPageProps) {
-  
+export default async function CarDetailPage({ params }: CarDetailPageProps) {
   const resolvedParams = await params;
   const car = getCarBySlug(resolvedParams.slug);
 
