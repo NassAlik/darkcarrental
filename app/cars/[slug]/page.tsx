@@ -30,13 +30,13 @@ export async function generateMetadata({
   
   if (!car) {
     return {
-      title: 'Voiture non trouvÃ©e',
+      title: 'Voiture non trouvÃƒÂ©e',
     };
   }
 
   return {
-    title: `${car.name} - Location Ã  partir de ${car.price.amount}${car.price.currency}`,
-    description: car.description || `Louez la ${car.name} Ã  Casablanca. ${car.category} disponible Ã  partir de ${car.price.amount}${car.price.currency} par ${car.price.period.toLowerCase()}.`,
+    title: `${car.name} - Location Ãƒ  partir de ${car.price.amount}${car.price.currency}`,
+    description: car.description || `Louez la ${car.name} Ãƒ  Casablanca. ${car.category} disponible Ãƒ  partir de ${car.price.amount}${car.price.currency} par ${car.price.period.toLowerCase()}.`,
     keywords: `${car.name}, location voiture, ${car.category}, Casablanca, ${car.specs.map(spec => spec.value).join(', ')}`,
     openGraph: {
       title: `${car.name} - Location voiture Casablanca`,
@@ -73,8 +73,57 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-black">
+      {/* Hero Section */}
+      <section className="relative px-4 sm:px-6 lg:px-8 pt-20 pb-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="relative h-96 md:h-[450px] lg:h-[500px] w-full rounded-[2rem] lg:rounded-[3rem] overflow-hidden shadow-2xl">
+            {/* Background Image */}
+            <div className="absolute inset-0">
+              <Image
+                src={car.image}
+                alt={car.name}
+                fill
+                className="object-cover object-center"
+                priority
+              />
+              {/* Dark overlay for better text readability */}
+              <div className="absolute inset-0 bg-black/40" />
+            </div>
+            
+            {/* Content Overlay */}
+            <div className="relative z-10 flex flex-col justify-center items-center h-full px-6 text-white text-center">
+              {/* Car Name */}
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 drop-shadow-lg">
+                {car.name}
+              </h1>
+              
+              {/* Breadcrumb */}
+              <nav className="flex items-center space-x-2 text-sm md:text-base opacity-90">
+                <Link 
+                  href="/"
+                  className="hover:text-blue-300 transition-colors duration-200"
+                >
+                  Accueil
+                </Link>
+                <span className="mx-2 text-white/70">/</span>
+                <Link 
+                  href="/cars"
+                  className="hover:text-blue-300 transition-colors duration-200"
+                >
+                  Voitures
+                </Link>
+                <span className="mx-2 text-white/70">/</span>
+                <span className="text-blue-400 font-medium">
+                  {car.name}
+                </span>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Navigation */}
-      <div className="relative px-4 sm:px-6 lg:px-8 pt-32 pb-8">
+      <div className="relative px-4 sm:px-6 lg:px-8 pt-8 pb-8">
         <div className="max-w-7xl mx-auto">
           <Link 
             href="/cars"
@@ -85,8 +134,6 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
           </Link>
         </div>
       </div>
-
-      {/* Car Details */}
       <section className="relative px-4 sm:px-6 lg:px-8 pb-16">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
@@ -136,7 +183,7 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
 
               {/* Specifications */}
               <div className="mb-8">
-                <h2 className="text-2xl font-bold text-white mb-6">SpÃ©cifications</h2>
+                <h2 className="text-2xl font-bold text-white mb-6">SpÃƒÂ©cifications</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {car.specs.map((spec, index) => (
                     <div 
@@ -158,7 +205,7 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
               {/* Features */}
               {car.features && car.features.length > 0 && (
                 <div className="mb-8">
-                  <h2 className="text-2xl font-bold text-white mb-6">Ã‰quipements inclus</h2>
+                  <h2 className="text-2xl font-bold text-white mb-6">Ãƒâ€°quipements inclus</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {car.features.map((feature, index) => (
                       <div key={index} className="flex items-center space-x-3">
