@@ -4,6 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, Check, Settings, Zap, Phone, Mail } from 'lucide-react';
 import { getCarBySlug, getAllCarSlugs, carData } from '@/data/CarData';
+import ReservationButton from '@/components/ReservationButton';
+import { toReservationCar } from '@/types/car';
 
 // Generate static params for all cars
 export async function generateStaticParams() {
@@ -28,13 +30,13 @@ export async function generateMetadata({
   
   if (!car) {
     return {
-      title: 'Voiture non trouvée',
+      title: 'Voiture non trouvÃ©e',
     };
   }
 
   return {
-    title: `${car.name} - Location à partir de ${car.price.amount}${car.price.currency}`,
-    description: car.description || `Louez la ${car.name} à Casablanca. ${car.category} disponible à partir de ${car.price.amount}${car.price.currency} par ${car.price.period.toLowerCase()}.`,
+    title: `${car.name} - Location Ã  partir de ${car.price.amount}${car.price.currency}`,
+    description: car.description || `Louez la ${car.name} Ã  Casablanca. ${car.category} disponible Ã  partir de ${car.price.amount}${car.price.currency} par ${car.price.period.toLowerCase()}.`,
     keywords: `${car.name}, location voiture, ${car.category}, Casablanca, ${car.specs.map(spec => spec.value).join(', ')}`,
     openGraph: {
       title: `${car.name} - Location voiture Casablanca`,
@@ -134,7 +136,7 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
 
               {/* Specifications */}
               <div className="mb-8">
-                <h2 className="text-2xl font-bold text-white mb-6">Spécifications</h2>
+                <h2 className="text-2xl font-bold text-white mb-6">SpÃ©cifications</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {car.specs.map((spec, index) => (
                     <div 
@@ -156,7 +158,7 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
               {/* Features */}
               {car.features && car.features.length > 0 && (
                 <div className="mb-8">
-                  <h2 className="text-2xl font-bold text-white mb-6">Équipements inclus</h2>
+                  <h2 className="text-2xl font-bold text-white mb-6">Ã‰quipements inclus</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {car.features.map((feature, index) => (
                       <div key={index} className="flex items-center space-x-3">
@@ -170,12 +172,13 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
 
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-4">
+                <ReservationButton car={toReservationCar(car)} />
                 <a
                   href={`tel:+212123456789`}
-                  className="flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-semibold transition-colors duration-200"
+                  className="flex items-center justify-center border border-gray-600 hover:border-gray-500 text-white px-8 py-4 rounded-full font-semibold transition-colors duration-200"
                 >
                   <Phone className="w-5 h-5 mr-2" />
-                  Réserver maintenant
+                  Appeler maintenant
                 </a>
                 <a
                   href={`mailto:contact@example.com?subject=Demande de location - ${car.name}`}

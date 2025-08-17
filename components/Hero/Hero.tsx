@@ -36,7 +36,7 @@ const Hero = () => {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="text-blue-400 text-xs sm:text-sm font-medium mb-3 tracking-wide uppercase"
               >
-                Bienvenue chez Diamonds Blue Auto
+                Bienvenue chez BNJ Luxe Cars
               </motion.p>
 
               {/* Big Title */}
@@ -60,7 +60,7 @@ const Hero = () => {
                 transition={{ duration: 0.6, delay: 0.6 }}
                 className="text-gray-200 text-sm sm:text-base lg:text-lg mb-6 sm:mb-8 max-w-3xl mx-auto leading-relaxed"
               >
-                Que ce soit pour une journée, un week-end ou un besoin professionnel, Diamonds Blue Auto vous 
+                Que ce soit pour une journée, un week-end ou un besoin professionnel, BNJ Luxe Cars vous 
                 propose un large choix de voitures à louer à Casablanca, Rabat, Mohammedia ou l&apos;Aéroport 
                 Mohammed V. Nos véhicules sont modernes, bien entretenus, climatisés, et disponibles à des prix 
                 très compétitifs avec réservation rapide par WhatsApp.

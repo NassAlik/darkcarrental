@@ -33,7 +33,7 @@ const ServicesSection = () => {
             className="text-center mb-12 lg:mb-16"
           >
             <p className="text-gray-300 text-lg sm:text-xl leading-relaxed max-w-4xl mx-auto">
-              Diamonds Blue Auto propose des services de location de voiture flexibles et parfaitement 
+              BNJ Luxe Cars propose des services de location de voiture flexibles et parfaitement 
               adaptés aux besoins de ses clients à Casablanca et Rabat. Que ce soit pour un court séjour 
               ou une longue durée, avec ou sans livraison à domicile ou à l aéroport, nous vous 
               garantissons une expérience simple, rapide et sans surprise. Réservez votre voiture en toute 
