@@ -315,22 +315,22 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
                   
                   <div className="space-y-4">
                     <p>
-                      Louez une <strong>{car.name} à Casablanca</strong> avec BNJ Luxe Cars et profitez d'une{' '}
+                      Louez une <strong>{car.name} à Casablanca</strong> avec BNJ Luxe Cars et profitez d&apos;une{' '}
                       <strong>berline premium</strong> à la fois sportive, élégante et confortable. Que ce soit pour un usage 
-                      professionnel ou personnel, c'est le véhicule idéal pour rouler avec style dans les rues de Casablanca 
-                      ou en direction de Rabat ou l'Aéroport Mohamed V.
+                      professionnel ou personnel, c&apos;est le véhicule idéal pour rouler avec style dans les rues de Casablanca 
+                      ou en direction de Rabat ou l&apos;Aéroport Mohamed V.
                     </p>
                     
                     <p>
                       La {car.name} séduit par son design moderne, ses courbes dynamiques et ses équipements haut de gamme. 
-                      À bord, vous bénéficiez d'un intérieur tout cuir, d'un système multimédia intelligent, de radars de recul 
-                      et d'un confort de conduite optimal. Tout est pensé pour offrir une expérience de location premium.
+                      À bord, vous bénéficiez d&apos;un intérieur tout cuir, d&apos;un système multimédia intelligent, de radars de recul 
+                      et d&apos;un confort de conduite optimal. Tout est pensé pour offrir une expérience de location premium.
                     </p>
 
                     <p>
-                      Disponible en version tout option, elle convient aussi bien aux rendez-vous professionnels qu'aux escapades du week-end. 
-                      Chez <strong>BNJ Luxe Cars</strong>, vous profitez d'un tarif compétitif, d'un service flexible, et d'une livraison 
-                      possible à Casablanca, Rabat ou à l'Aéroport Mohamed V.
+                      Disponible en version tout option, elle convient aussi bien aux rendez-vous professionnels qu&apos;aux escapades du week-end. 
+                      Chez <strong>BNJ Luxe Cars</strong>, vous profitez d&apos;un tarif compétitif, d&apos;un service flexible, et d&apos;une livraison 
+                      possible à Casablanca, Rabat ou à l&apos;Aéroport Mohamed V.
                     </p>
 
                     {/* Service Features */}
@@ -367,7 +367,7 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
                   </div>
                   
                   <p className="mb-8">
-                    Louez la <strong>{car.name} tout équipée</strong> chez BNJ Luxe Cars et profitez d'un{' '}
+                    Louez la <strong>{car.name} tout équipée</strong> chez BNJ Luxe Cars et profitez d&apos;un{' '}
                     <strong>niveau de confort exceptionnel et de technologies avancées</strong>, pensées pour vos déplacements 
                     professionnels, privés ou événementiels à Casablanca et dans les grandes villes du Maroc.
                   </p>
@@ -440,7 +440,7 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
                 <section>
                   <h2 className="text-2xl font-bold text-white mb-4">Pourquoi choisir cette voiture ?</h2>
                   <p>
-                    En louant la <strong>{car.name}</strong>, vous bénéficiez d'une expérience de conduite agréable et sécurisée.  
+                    En louant la <strong>{car.name}</strong>, vous bénéficiez d&apos;une expérience de conduite agréable et sécurisée.  
                     Ses avantages incluent :
                   </p>
                   <ul className="list-disc list-inside space-y-2 mt-2">
@@ -456,8 +456,8 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
                 <section>
                   <h2 className="text-2xl font-bold text-white mb-4">Location {car.name} à Casablanca</h2>
                   <p>
-                    Réservez dès aujourd'hui la <strong>{car.name}</strong> pour vos déplacements à Casablanca et ses environs.  
-                    Que vous recherchiez une <em>location de voiture économique</em>, un véhicule pour vos voyages d'affaires 
+                    Réservez dès aujourd&apos;hui la <strong>{car.name}</strong> pour vos déplacements à Casablanca et ses environs.  
+                    Que vous recherchiez une <em>location de voiture économique</em>, un véhicule pour vos voyages d&apos;affaires 
                     ou une voiture confortable pour vos vacances, notre service vous garantit une expérience fiable et accessible 
                     avec <strong>BNJ Luxe Cars</strong>.
                   </p>
