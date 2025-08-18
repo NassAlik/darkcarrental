@@ -16,9 +16,9 @@ export default function ReservationButton({ car }: ReservationButtonProps) {
     <>
       <button
         onClick={() => setIsModalOpen(true)}
-        className="flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-semibold transition-colors duration-200"
+        className="w-full flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-2xl text-sm font-medium transition-colors duration-200"
       >
-        <Calendar className="w-5 h-5 mr-2" />
+        <Calendar className="w-4 h-4 mr-2" />
         Réserver maintenant
       </button>
 

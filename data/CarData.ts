@@ -6,6 +6,28 @@ export interface CarSpec {
   value: string;
 }
 
+export interface GeneralInfo {
+  model: string;
+  doors: string;
+  passengers: string;
+  baggage: string;
+  airConditioning: string;
+  year?: string;
+}
+
+export interface ServiceFeature {
+  icon: string;
+  label: string;
+  description: string;
+}
+
+export interface Equipment {
+  interior: string[];
+  technology: string[];
+  safety: string[];
+  comfort: string[];
+}
+
 export interface Car {
   id: string;
   slug: string;
@@ -20,13 +42,17 @@ export interface Car {
   specs: CarSpec[];
   description?: string;
   features?: string[];
+  // New structured data
+  generalInfo: GeneralInfo;
+  serviceFeatures: ServiceFeature[];
+  equipment: Equipment;
   // Additional fields for filtering
-  transmission: string; // Extracted from specs for easier filtering
-  engine: string; // Extracted from specs for easier filtering
+  transmission: string;
+  engine: string;
 }
 
 export const carData: Car[] = [
-  // Existing cars
+  // Existing cars with enhanced data
   {
     id: "dacia-sandero-stepway",
     slug: "dacia-sandero-stepway",
@@ -53,35 +79,102 @@ export const carData: Car[] = [
       }
     ],
     description: "Le Dacia Sandero Stepway combine style robuste et praticité pour vos aventures urbaines et rurales.",
-    features: ["Climatisation", "Direction assistée", "Vitres électriques", "Radio Bluetooth"]
+    features: ["Climatisation", "Direction assistée", "Vitres électriques", "Radio Bluetooth"],
+    generalInfo: {
+      model: "Stepway",
+      doors: "5 portes",
+      passengers: "5 places",
+      baggage: "2-3 valises",
+      airConditioning: "Manuelle",
+      year: "2023"
+    },
+    serviceFeatures: [
+      {
+        icon: "support",
+        label: "Assistance 24h/24 à Casablanca et aéroport",
+        description: "Support technique et dépannage disponible"
+      },
+      {
+        icon: "cancel",
+        label: "Annulation gratuite jusqu'à 24h avant",
+        description: "Flexibilité totale pour vos réservations"
+      },
+      {
+        icon: "payment",
+        label: "Réservez en ligne, payez à la livraison",
+        description: "Paiement sécurisé et flexible"
+      }
+    ],
+    equipment: {
+      interior: ["Sièges tissu", "Volant réglable", "Vitres électriques avant"],
+      technology: ["Radio Bluetooth", "USB/AUX", "Ordinateur de bord"],
+      safety: ["ABS", "ESP", "Airbags frontaux"],
+      comfort: ["Climatisation manuelle", "Direction assistée", "Lève-vitres électriques"]
+    }
   },
   {
-    id: "dacia-logan",
-    slug: "dacia-logan",
-    name: "Dacia Logan",
-    category: "Citadines economique",
-    image: "/cars/dacia3.png",
+    id: "mercedes-e-class",
+    slug: "mercedes-e-class",
+    name: "Mercedes Classe E",
+    category: "Berlines premium",
+    image: "/cars/classa.webp",
     price: {
-      amount: 329,
+      amount: 1599,
       currency: "DH",
       period: "Jour"
     },
-    transmission: "Manuelle",
-    engine: "Diesel",
+    transmission: "Automatique",
+    engine: "Essence",
     specs: [
       {
         icon: "engine",
         label: "Moteur",
-        value: "Diesel"
+        value: "Essence"
       },
       {
         icon: "transmission",
         label: "Boite",
-        value: "Manuelle"
+        value: "Automatique"
       }
     ],
-    description: "Une berline spacieuse et économique, parfaite pour vos déplacements quotidiens en ville.",
-    features: ["Coffre spacieux", "Consommation économique", "Entretien accessible", "Confort de conduite"]
+    description: "Berline premium offrant un parfait équilibre entre élégance, confort et performance.",
+    features: ["Intérieur cuir Nappa", "Suspension pneumatique", "Système multimédia MBUX", "Conduite semi-autonome"],
+    generalInfo: {
+      model: "Classe E",
+      doors: "4 portes",
+      passengers: "5 places",
+      baggage: "3-4 valises",
+      airConditioning: "Automatique bi-zone",
+      year: "2024"
+    },
+    serviceFeatures: [
+      {
+        icon: "support",
+        label: "Assistance 24h/24 à Casablanca et aéroport",
+        description: "Service premium avec chauffeur disponible"
+      },
+      {
+        icon: "cancel",
+        label: "Annulation gratuite jusqu'à 24h avant",
+        description: "Flexibilité totale pour vos réservations"
+      },
+      {
+        icon: "payment",
+        label: "Réservez en ligne, payez à la livraison",
+        description: "Paiement sécurisé et flexible"
+      },
+      {
+        icon: "delivery",
+        label: "Livraison gratuite à Casablanca",
+        description: "Service de livraison inclus dans le prix"
+      }
+    ],
+    equipment: {
+      interior: ["Cuir premium Nappa", "Sièges chauffants", "Volant sport", "Éclairage d'ambiance LED"],
+      technology: ["Écran tactile MBUX", "Apple CarPlay", "Android Auto", "GPS intégré", "Caméra de recul", "Système audio Burmester"],
+      safety: ["ABS/ESP", "Airbags multiples", "Détecteur d'angle mort", "Freinage d'urgence automatique", "Régulateur de vitesse adaptatif"],
+      comfort: ["Climatisation automatique", "Sièges électriques", "Toit panoramique", "Vitres teintées", "Suspension pneumatique"]
+    }
   },
   {
     id: "volkswagen-touareg",
@@ -109,124 +202,39 @@ export const carData: Car[] = [
       }
     ],
     description: "SUV haut de gamme alliant luxe, performance et technologie avancée.",
-    features: ["Navigation GPS", "Sièges cuir", "Climatisation automatique", "Système audio premium"]
-  },
-  {
-    id: "hyundai-tucson",
-    slug: "hyundai-tucson",
-    name: "Hyundai Tucson",
-    category: "SUV / 4x4",
-    image: "/cars/hyunday1.png",
-    price: {
-      amount: 699,
-      currency: "DH",
-      period: "Jour"
+    features: ["Navigation GPS", "Sièges cuir", "Climatisation automatique", "Système audio premium"],
+    generalInfo: {
+      model: "Touareg",
+      doors: "5 portes",
+      passengers: "7 places",
+      baggage: "4-5 valises",
+      airConditioning: "Automatique tri-zone",
+      year: "2023"
     },
-    transmission: "Automatique",
-    engine: "Diesel",
-    specs: [
+    serviceFeatures: [
       {
-        icon: "engine",
-        label: "Moteur",
-        value: "Diesel"
+        icon: "support",
+        label: "Assistance 24h/24 à Casablanca et aéroport",
+        description: "Support technique spécialisé SUV"
       },
       {
-        icon: "transmission",
-        label: "Boite",
-        value: "Automatique"
-      }
-    ],
-    description: "SUV moderne et stylé, idéal pour les familles recherchant confort et sécurité.",
-    features: ["Caméra de recul", "Régulateur de vitesse", "Détecteur d'angle mort", "Écran tactile"]
-  },
-
-  // New Premium Berlines
-  {
-    id: "mercedes-e-class",
-    slug: "mercedes-e-class",
-    name: "Mercedes Classe E",
-    category: "Berlines premium",
-    image: "/cars/classa.webp",
-    price: {
-      amount: 1599,
-      currency: "DH",
-      period: "Jour"
-    },
-    transmission: "Automatique",
-    engine: "Essence",
-    specs: [
-      {
-        icon: "engine",
-        label: "Moteur",
-        value: "Essence"
+        icon: "cancel",
+        label: "Annulation gratuite jusqu'à 24h avant",
+        description: "Flexibilité totale pour vos réservations"
       },
       {
-        icon: "transmission",
-        label: "Boite",
-        value: "Automatique"
+        icon: "payment",
+        label: "Réservez en ligne, payez à la livraison",
+        description: "Paiement sécurisé et flexible"
       }
     ],
-    description: "Berline premium offrant un parfait équilibre entre élégance, confort et performance.",
-    features: ["Intérieur cuir Nappa", "Suspension pneumatique", "Système multimédia MBUX", "Conduite semi-autonome"]
+    equipment: {
+      interior: ["Cuir premium", "Sièges sport", "Volant multifonction", "Console centrale premium"],
+      technology: ["Écran tactile 12'", "GPS intégré", "Apple CarPlay", "Android Auto", "Caméra 360°", "Système audio premium"],
+      safety: ["4Motion AWD", "ABS/ESP", "Airbags multiples", "Assistance au parking", "Détection fatigue"],
+      comfort: ["Climatisation tri-zone", "Sièges chauffants", "Hayon électrique", "Jantes alliage 20'"]
+    }
   },
-  {
-    id: "bmw-5-series",
-    slug: "bmw-5-series",
-    name: "BMW Série 5",
-    category: "Berlines premium",
-    image: "/cars/bmw-serie-5.png",
-    price: {
-      amount: 1499,
-      currency: "DH",
-      period: "Jour"
-    },
-    transmission: "Automatique",
-    engine: "Diesel",
-    specs: [
-      {
-        icon: "engine",
-        label: "Moteur",
-        value: "Diesel"
-      },
-      {
-        icon: "transmission",
-        label: "Boite",
-        value: "Automatique"
-      }
-    ],
-    description: "La référence des berlines sportives premium, alliant dynamisme et raffinement.",
-    features: ["Système iDrive", "Sièges sport", "Toit panoramique", "Système audio Harman Kardon"]
-  },
-  {
-    id: "audi-a6",
-    slug: "audi-a6",
-    name: "Audi A6",
-    category: "Berlines premium",
-    image: "/cars/audi-a6.png",
-    price: {
-      amount: 1399,
-      currency: "DH",
-      period: "Jour"
-    },
-    transmission: "Automatique",
-    engine: "Diesel",
-    specs: [
-      {
-        icon: "engine",
-        label: "Moteur",
-        value: "Diesel"
-      },
-      {
-        icon: "transmission",
-        label: "Boite",
-        value: "Automatique"
-      }
-    ],
-    description: "Berline technologique premium combinant innovation et élégance intemporelle.",
-    features: ["Virtual Cockpit", "Quattro", "Matrix LED", "Système MMI Navigation"]
-  },
-
-  // New Compact Cars
   {
     id: "peugeot-208",
     slug: "peugeot-208",
@@ -253,203 +261,81 @@ export const carData: Car[] = [
       }
     ],
     description: "Citadine moderne et dynamique, parfaite pour la conduite urbaine.",
-    features: ["Écran tactile 7'", "Climatisation manuelle", "Feux LED", "Aide au stationnement"]
-  },
-  {
-    id: "renault-clio",
-    slug: "renault-clio",
-    name: "Renault Clio",
-    category: "Voitures compactes",
-    image: "/cars/Renault-Clio-5-2024.webp",
-    price: {
-      amount: 379,
-      currency: "DH",
-      period: "Jour"
+    features: ["Écran tactile 7'", "Climatisation manuelle", "Feux LED", "Aide au stationnement"],
+    generalInfo: {
+      model: "208",
+      doors: "5 portes",
+      passengers: "5 places",
+      baggage: "1-2 valises",
+      airConditioning: "Manuelle",
+      year: "2023"
     },
-    transmission: "Manuelle",
-    engine: "Essence",
-    specs: [
+    serviceFeatures: [
       {
-        icon: "engine",
-        label: "Moteur",
-        value: "Essence"
+        icon: "support",
+        label: "Assistance 24h/24 à Casablanca et aéroport",
+        description: "Support adapté aux véhicules urbains"
       },
       {
-        icon: "transmission",
-        label: "Boite",
-        value: "Manuelle"
-      }
-    ],
-    description: "Compacte élégante et économique, idéale pour tous vos déplacements.",
-    features: ["R-LINK Evolution", "Climatisation automatique", "Régulateur de vitesse", "Feux de jour LED"]
-  },
-  {
-    id: "volkswagen-golf",
-    slug: "volkswagen-golf",
-    name: "Volkswagen Golf",
-    category: "Voitures compactes",
-    image: "/cars/Volkswagen-Golf-8.5.webp",
-    price: {
-      amount: 499,
-      currency: "DH",
-      period: "Jour"
-    },
-    transmission: "Automatique",
-    engine: "Essence",
-    specs: [
-      {
-        icon: "engine",
-        label: "Moteur",
-        value: "Essence"
+        icon: "cancel",
+        label: "Annulation gratuite jusqu'à 24h avant",
+        description: "Flexibilité totale pour vos réservations"
       },
       {
-        icon: "transmission",
-        label: "Boite",
-        value: "Automatique"
+        icon: "payment",
+        label: "Réservez en ligne, payez à la livraison",
+        description: "Paiement sécurisé et flexible"
       }
     ],
-    description: "La référence des compactes, offrant qualité allemande et technologies avancées.",
-    features: ["Car-Net", "Digital Cockpit", "Assist Pack", "LED Plus"]
-  },
-  
-  // New Luxury Cars
-  {
-    id: "mercedes-s-class",
-    slug: "mercedes-s-class",
-    name: "Mercedes Classe S",
-    category: "Voitures de luxe",
-    image: "/cars/mercedes-class-s-350-.png",
-    price: {
-      amount: 2499,
-      currency: "DH",
-      period: "Jour"
-    },
-    transmission: "Automatique",
-    engine: "Essence",
-    specs: [
-      {
-        icon: "engine",
-        label: "Moteur",
-        value: "Essence"
-      },
-      {
-        icon: "transmission",
-        label: "Boite",
-        value: "Automatique"
-      }
-    ],
-    description: "Le summum du luxe automobile, avec technologies de pointe et confort exceptionnel.",
-    features: ["Chauffeur privé disponible", "Sièges massants", "Système audio Burmester", "Magic Sky Control"]
-  },
-  {
-    id: "bmw-7-series",
-    slug: "bmw-7-series",
-    name: "BMW Série 7",
-    category: "Voitures de luxe",
-    image: "/cars/bmw-serie-7.png",
-    price: {
-      amount: 2299,
-      currency: "DH",
-      period: "Jour"
-    },
-    transmission: "Automatique",
-    engine: "Essence",
-    specs: [
-      {
-        icon: "engine",
-        label: "Moteur",
-        value: "Essence"
-      },
-      {
-        icon: "transmission",
-        label: "Boite",
-        value: "Automatique"
-      }
-    ],
-    description: "Limousine de prestige offrant un mélange parfait de luxe et de performance.",
-    features: ["Gesture Control", "Sky Lounge", "Bowers & Wilkins", "Laser Light"]
-  },
-  {
-    id: "audi-a8",
-    slug: "audi-a8",
-    name: "Audi A8",
-    category: "Voitures de luxe",
-    image: "/cars/audi-a6.png",
-    price: {
-      amount: 2199,
-      currency: "DH",
-      period: "Jour"
-    },
-    transmission: "Automatique",
-    engine: "Essence",
-    specs: [
-      {
-        icon: "engine",
-        label: "Moteur",
-        value: "Essence"
-      },
-      {
-        icon: "transmission",
-        label: "Boite",
-        value: "Automatique"
-      }
-    ],
-    description: "Berline de luxe technologique, symbole d'innovation et d'excellence.",
-    features: ["AI Traffic Jam Pilot", "Relaxation Seat", "Bang & Olufsen 3D", "Foot Massager"]
-  },
-  
-
+    equipment: {
+      interior: ["Sièges tissu", "Volant cuir", "Pédalier aluminium"],
+      technology: ["Écran tactile 7'", "Bluetooth", "USB", "Aide au stationnement"],
+      safety: ["ABS", "ESP", "Airbags frontaux", "Feux de jour LED"],
+      comfort: ["Climatisation manuelle", "Direction assistée", "Vitres électriques"]
+    }
+  }
 ];
 
-// Simplified filter interface - only categories
+// Keep all existing helper functions
 export interface CarFilters {
   categories?: string[];
 }
 
-// Helper function to get cars by category
 export const getCarsByCategory = (category: string): Car[] => {
   return carData.filter(car => 
     car.category.toLowerCase().includes(category.toLowerCase())
   );
 };
 
-// Helper function to get car by slug
 export const getCarBySlug = (slug: string): Car | undefined => {
   return carData.find(car => car.slug === slug);
 };
 
-// Helper function to get car by id
 export const getCarById = (id: string): Car | undefined => {
   return carData.find(car => car.id === id);
 };
 
-// Helper function to get all unique categories
 export const getUniqueCategories = (): string[] => {
   const categories = carData.map(car => car.category);
   return [...new Set(categories)];
 };
 
-// Helper function to get all unique transmission types (kept for potential future use)
 export const getUniqueTransmissions = (): string[] => {
   const transmissions = carData.map(car => car.transmission);
   return [...new Set(transmissions)];
 };
 
-// Helper function to get all unique engine types (kept for potential future use)
 export const getUniqueEngines = (): string[] => {
   const engines = carData.map(car => car.engine);
   return [...new Set(engines)];
 };
 
-// Helper function to generate static params for dynamic routes
 export const getAllCarSlugs = (): string[] => {
   return carData.map(car => car.slug);
 };
 
-// Simplified main filtering function - only categories
 export const filterCars = (filters: CarFilters): Car[] => {
   return carData.filter(car => {
-    // Category filter - exact match or partial match
     if (filters.categories && filters.categories.length > 0) {
       const matchesCategory = filters.categories.some(category => 
         car.category.toLowerCase() === category.toLowerCase() ||
@@ -458,41 +344,31 @@ export const filterCars = (filters: CarFilters): Car[] => {
       );
       if (!matchesCategory) return false;
     }
-
     return true;
   });
 };
 
-// Simplified helper function to parse URL search params - only categories
 export const parseFiltersFromSearchParams = (searchParams: URLSearchParams): CarFilters => {
   const filters: CarFilters = {};
-
-  // Parse categories
   const categories = searchParams.get('categories');
   if (categories) {
     filters.categories = categories.split(',').filter(Boolean);
   }
-
   return filters;
 };
 
-// Simplified helper function to check if filters have active values
 export const hasActiveFilters = (filters: CarFilters): boolean => {
   return !!(filters.categories && filters.categories.length > 0);
 };
 
-// Simplified helper function to count active filters
 export const countActiveFilters = (filters: CarFilters): number => {
   return filters.categories?.length || 0;
 };
 
-// Simplified helper function to get filter-friendly URL from filters object
 export const filtersToSearchParams = (filters: CarFilters): URLSearchParams => {
   const params = new URLSearchParams();
-
   if (filters.categories && filters.categories.length > 0) {
     params.set('categories', filters.categories.join(','));
   }
-
   return params;
 };

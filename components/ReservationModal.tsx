@@ -1,7 +1,10 @@
 'use client';
 
-import React, { useState, useTransition } from 'react';
-import { X, Calendar, MapPin, User, Mail, Phone, MessageSquare, Car, Loader2 } from 'lucide-react';
+import React, { useState, useTransition, useEffect } from 'react';
+import ReactDOM from 'react-dom';
+import { 
+  X, Calendar, MapPin, User, MessageSquare, Car, Loader2 
+} from 'lucide-react';
 import { submitReservation, type ReservationData } from '@/actions/reservation';
 import { PICKUP_LOCATIONS, type ReservationCar } from '@/types/car';
 
@@ -11,10 +14,9 @@ interface ReservationModalProps {
   car: ReservationCar;
 }
 
-const PICKUP_LOCATIONS_LOCAL = PICKUP_LOCATIONS;
-
 export default function ReservationModal({ isOpen, onClose, car }: ReservationModalProps) {
   const [isPending, startTransition] = useTransition();
+  const [mounted, setMounted] = useState(false); // 👈 needed for Next.js SSR
   const [submitStatus, setSubmitStatus] = useState<{
     type: 'success' | 'error' | null;
     message: string;
@@ -32,6 +34,10 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
     message: '',
   });
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -47,7 +53,7 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
       ...formData,
       pickupLocation: formData.pickupLocation as typeof PICKUP_LOCATIONS[number],
       carName: car.name,
-      carPrice: `${car.price.amount} ${car.price.currency} / ${car.price.period}`, // Convert number to string
+      carPrice: `${car.price.amount} ${car.price.currency} / ${car.price.period}`,
       carCategory: car.category,
       carSlug: car.slug,
     };
@@ -60,7 +66,6 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
           type: 'success',
           message: 'Votre demande de réservation a été envoyée avec succès! Nous vous contacterons bientôt.',
         });
-        // Reset form after success
         setTimeout(() => {
           setFormData({
             fullName: '',
@@ -89,19 +94,18 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
     
-    // Clear status when user starts typing
     if (submitStatus.type) {
       setSubmitStatus({ type: null, message: '' });
     }
   };
 
-  if (!isOpen) return null;
+  if (!isOpen || !mounted) return null; // 👈 avoid SSR mismatch
 
-  return (
+  return ReactDOM.createPortal(
     <div className="fixed inset-0 z-50 overflow-y-auto">
       {/* Backdrop */}
       <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
-      
+
       {/* Modal */}
       <div className="relative min-h-screen flex items-center justify-center p-4">
         <div className="relative bg-gray-900 border border-gray-800 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
@@ -123,7 +127,6 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="p-6 space-y-6">
-            {/* Status Messages */}
             {submitStatus.type && (
               <div className={`p-4 rounded-lg border ${
                 submitStatus.type === 'success' 
@@ -198,7 +201,7 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
               </div>
             </div>
 
-            {/* Pickup Information */}
+            {/* Pickup Info */}
             <div className="space-y-4">
               <h3 className="text-lg font-semibold text-white flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-blue-400" />
@@ -224,9 +227,6 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
                       </option>
                     ))}
                   </select>
-                  {submitStatus.fieldErrors?.pickupLocation && (
-                    <p className="text-red-400 text-sm mt-1">{submitStatus.fieldErrors.pickupLocation[0]}</p>
-                  )}
                 </div>
 
                 <div>
@@ -241,14 +241,11 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
                     className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     required
                   />
-                  {submitStatus.fieldErrors?.pickupDate && (
-                    <p className="text-red-400 text-sm mt-1">{submitStatus.fieldErrors.pickupDate[0]}</p>
-                  )}
                 </div>
               </div>
             </div>
 
-            {/* Return Information */}
+            {/* Return Info */}
             <div className="space-y-4">
               <h3 className="text-lg font-semibold text-white flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-blue-400" />
@@ -269,9 +266,6 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
                     placeholder="Adresse de retour"
                     required
                   />
-                  {submitStatus.fieldErrors?.returnLocation && (
-                    <p className="text-red-400 text-sm mt-1">{submitStatus.fieldErrors.returnLocation[0]}</p>
-                  )}
                 </div>
 
                 <div>
@@ -286,9 +280,6 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
                     className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     required
                   />
-                  {submitStatus.fieldErrors?.returnDate && (
-                    <p className="text-red-400 text-sm mt-1">{submitStatus.fieldErrors.returnDate[0]}</p>
-                  )}
                 </div>
               </div>
             </div>
@@ -309,7 +300,7 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
               />
             </div>
 
-            {/* Submit Button */}
+            {/* Actions */}
             <div className="flex gap-4 pt-4">
               <button
                 type="button"
@@ -340,6 +331,7 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
           </form>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body // 👈 mounts outside the card
   );
 }
