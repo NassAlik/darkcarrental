@@ -31,7 +31,7 @@ export const faqSteps: FAQStep[] = [
     id: '3',
     step: 3,
     title: 'Conduisez et profitez',
-    description: 'Récupérez votre véhicule à l\'heure et au lieu convenus. Profitez de votre trajet en toute sérénité avec notre assistance 24h/24.'
+    description: 'Récupérez votre voiture à l\'heure et au lieu convenus, assistance 24h/24 incluse.'
   }
 ];
 
@@ -40,9 +40,9 @@ export const testimonialData: Testimonial = {
   text: 'Clients satisfaits à travers le Maroc',
   count: '5,000',
   avatars: [
-    '/avatar/avatar1.jpeg',
-    '/avatar/avatar2.jpeg', // Fixed the double slash
-    '/avatar/avatar3.jpeg',
-    '/avatar/avatar4.jpeg'
+    '/avatar/p1.jpeg',
+    '/avatar/p2.jpeg', // Fixed the double slash
+    '/avatar/p3.jpeg',
+    '/avatar/p4.jpeg'
   ]
 };

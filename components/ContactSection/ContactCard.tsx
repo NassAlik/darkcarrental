@@ -2,6 +2,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react'; // We import the specific icon we need
+import Link from 'next/link';
 
 const ContactCard = () => {
   return (
@@ -19,15 +20,19 @@ const ContactCard = () => {
             Réservez votre voiture dès maintenant !
           </h2>
           <p className="mt-4 text-zinc-400">
-            Notre équipe est là pour vous accompagner. N hésitez pas à nous contacter à tout moment pour toute question ou assistance.
+            Réservez votre voiture dès maintenant et profitez d&apos;un service simple et fiable.
+            Notre équipe est disponible 7j/7 pour répondre à vos questions ou vous assister à tout moment.
           </p>
 
-          <button 
-            className="
-              mt-8 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg inline-flex items-center gap-2 transition-colors">
-            Nous Contacter
-            <ArrowUpRight size={20} strokeWidth={2.5} />
-          </button>
+          <Link href="/contact">
+            <button 
+              className="
+                mt-8 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg inline-flex items-center gap-2 transition-colors cursor-pointer">
+              Nous Contacter
+              <ArrowUpRight size={20} strokeWidth={2.5} />
+            </button>
+          </Link>
+          
         </div>
 
         {/* Right Div: Car Image */}

@@ -21,7 +21,7 @@ const ServicesSection = () => {
           {/* Section Header */}
         <SectionHeader
           smallText="Nos Services"
-          title="Nos services de location de voiture à Casablanca"
+          title="Services de location de voiture à Casablanca et Rabat"
         />
 
           {/* Description Text */}
@@ -33,11 +33,10 @@ const ServicesSection = () => {
             className="text-center mb-12 lg:mb-16"
           >
             <p className="text-gray-300 text-lg sm:text-xl leading-relaxed max-w-4xl mx-auto">
-              BNJ Luxe Cars propose des services de location de voiture flexibles et parfaitement 
-              adaptés aux besoins de ses clients à Casablanca et Rabat. Que ce soit pour un court séjour 
-              ou une longue durée, avec ou sans livraison à domicile ou à l aéroport, nous vous 
-              garantissons une expérience simple, rapide et sans surprise. Réservez votre voiture en toute 
-              confiance, au meilleur prix.
+              Avec BNJ Luxe Cars, profitez d&apos;une offre complète de location de voiture à Casablanca, Rabat et à l&apos;aéroport Mohammed V. 
+              Que vous recherchiez une solution pour une journée, un week-end ou une longue durée, nous adaptons nos services à vos besoins. 
+              Livraison à domicile ou directement à l&apos;aéroport, réservation rapide par WhatsApp et véhicules 
+              modernes garantissent une expérience de conduite fluide, pratique et au meilleur prix.
             </p>
           </motion.div>
 

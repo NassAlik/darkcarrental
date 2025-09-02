@@ -1,24 +1,18 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useState } from 'react';
 import TestimonialCard from './TestimonialCard';
 import { testimonialData } from '@/data/TestimonialData';
 
+// Import Swiper React components
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, A11y } from 'swiper/modules';
+
+// Import Swiper styles
+import 'swiper/css';
+import 'swiper/css/navigation';
+
 const Testimonial = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const itemsPerPage = 3; // Show 3 cards at a time on desktop
-  const maxSlide = Math.ceil(testimonialData.length / itemsPerPage) - 1;
-
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev >= maxSlide ? 0 : prev + 1));
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev <= 0 ? maxSlide : prev - 1));
-  };
-
   return (
     <section className="py-16 sm:py-24 bg-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -47,15 +41,30 @@ const Testimonial = () => {
               </h2>
             </motion.div>
 
-            {/* Testimonials Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-              {testimonialData.map((testimonial, index) => (
-                <TestimonialCard
-                  key={testimonial.id}
-                  testimonial={testimonial}
-                  index={index}
-                />
-              ))}
+            {/* Testimonials Swiper */}
+            <div className="relative overflow-hidden mb-8">
+              <Swiper
+                modules={[Navigation, A11y]}
+                spaceBetween={24}
+                slidesPerView={3}
+                loop={true}
+                loopAdditionalSlides={2}
+                centeredSlides={false}
+                navigation={{
+                  nextEl: '.swiper-button-next-testimonials',
+                  prevEl: '.swiper-button-prev-testimonials',
+                }}
+                className="testimonials-swiper"
+              >
+                {testimonialData.map((testimonial, index) => (
+                  <SwiperSlide key={testimonial.id}>
+                    <TestimonialCard
+                      testimonial={testimonial}
+                      index={index}
+                    />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
             </div>
 
             {/* Navigation Buttons */}
@@ -64,25 +73,84 @@ const Testimonial = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
               viewport={{ once: true }}
-              className="flex justify-center items-center space-x-4 mt-12"
+              className="flex justify-center items-center mt-12"
+              style={{ gap: '50px' }}
             >
               <button
-                onClick={prevSlide}
-                className="w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center transition-all duration-300 hover:scale-110"
+                className="swiper-button-prev-testimonials w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center transition-all duration-300 hover:scale-110"
+                aria-label="Previous testimonials"
               >
-                <ChevronLeft className="w-6 h-6" />
+                <svg 
+                  className="w-6 h-6" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
+                >
+                  <path 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round" 
+                    strokeWidth={2} 
+                    d="M15 19l-7-7 7-7" 
+                  />
+                </svg>
               </button>
               
               <button
-                onClick={nextSlide}
-                className="w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center transition-all duration-300 hover:scale-110"
+                className="swiper-button-next-testimonials w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center transition-all duration-300 hover:scale-110"
+                aria-label="Next testimonials"
               >
-                <ChevronRight className="w-6 h-6" />
+                <svg 
+                  className="w-6 h-6" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
+                >
+                  <path 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round" 
+                    strokeWidth={2} 
+                    d="M9 5l7 7-7 7" 
+                  />
+                </svg>
               </button>
             </motion.div>
           </div>
         </div>
       </div>
+
+      <style jsx global>{`
+        /* Testimonials Swiper Styles */
+        .testimonials-swiper {
+          overflow: hidden;
+          width: 100%;
+        }
+
+        .testimonials-swiper .swiper-wrapper {
+          display: flex;
+          align-items: stretch;
+        }
+
+        .testimonials-swiper .swiper-slide {
+          height: auto;
+          display: flex;
+          align-items: stretch;
+        }
+
+        .testimonials-swiper .swiper-slide > * {
+          width: 100%;
+        }
+
+        /* Hide default Swiper navigation */
+        .testimonials-swiper .swiper-button-next,
+        .testimonials-swiper .swiper-button-prev {
+          display: none;
+        }
+
+        /* Hide default pagination */
+        .testimonials-swiper .swiper-pagination {
+          display: none;
+        }
+      `}</style>
     </section>
   );
 };

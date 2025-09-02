@@ -9,32 +9,32 @@ export interface FAQItem {
 export const faqData: FAQItem[] = [
   {
     id: '1',
-    question: 'Quels documents dois-je fournir pour louer une voiture ?',
-    answer: 'Vous devez fournir un permis de conduire valide (depuis au moins 2 ans), une carte d\'identité ou un passeport, ainsi qu\'une carte bancaire au nom du conducteur. Une pré-autorisation sera également effectuée à la signature du contrat.'
+    question: 'Comment louer une voiture avec BNJ Luxe Cars à Casablanca ?',
+    answer: 'La réservation est simple et rapide : choisissez votre véhicule, contactez-nous via WhatsApp ou téléphone, et confirmez votre date. Nous livrons la voiture à votre domicile, hôtel ou à l\'aéroport Mohammed V.'
   },
   {
     id: '2', 
-    question: 'Quel est l\'âge minimum pour louer une voiture ?',
-    answer: 'L\'âge minimum requis est de 21 ans avec un permis de conduire valide depuis au moins 2 ans. Pour certains véhicules haut de gamme, l\'âge minimum peut être porté à 25 ans.'
+    question: 'Quels documents sont nécessaires pour louer une voiture ?',
+    answer: 'Pour louer une voiture avec BNJ Luxe Cars, vous devez présenter une pièce d\'identité valide (CIN ou passeport), un permis de conduire en cours de validité et un moyen de paiement.'
   },
   {
     id: '3',
-    question: 'Puis-je payer avec une carte de débit ou en espèces ?',
-    answer: 'Le paiement peut être effectué en espèces, par carte de débit ou de crédit. Cependant, une carte de crédit au nom du conducteur principal est obligatoire pour la caution et la pré-autorisation.'
+    question: 'Proposez-vous la livraison à l\'aéroport Mohammed V ?',
+    answer: 'Oui, nous assurons la livraison et la récupération de votre voiture directement à l\'aéroport Mohammed V, 24h/24, afin de faciliter vos déplacements dès votre arrivée à Casablanca.'
   },
   {
     id: '4',
-    question: 'Que se passe-t-il en cas d\'accident ou de panne ?',
-    answer: 'En cas d\'accident, contactez immédiatement la police et notre service client 24h/24. Pour les pannes, notre assistance routière intervient rapidement. Tous nos véhicules sont assurés tous risques.'
+    question: 'Quels types de voitures proposez-vous en location ?',
+    answer: 'BNJ Luxe Cars propose une large flotte : citadines économiques, berlines confortables, SUV & 4x4 pour vos aventures, ainsi que des voitures de luxe pour une expérience haut de gamme.'
   },
   {
     id: '5',
-    question: 'Puis-je modifier ou annuler ma réservation ?',
-    answer: 'Oui, vous pouvez modifier ou annuler votre réservation jusqu\'à 24h avant la prise en charge sans frais. Les modifications et annulations de dernière minute peuvent être soumises à des frais.'
+    question: 'Puis-je louer une voiture pour une courte durée (1 à 3 jours) ?',
+    answer: 'Absolument. Notre service de location courte durée est idéal pour un week-end, un séjour touristique ou un déplacement professionnel à Casablanca et Rabat.'
   },
   {
     id: '6',
-    question: 'Y a-t-il des frais cachés ?',
-    answer: 'Non, tous nos tarifs sont transparents et incluent l\'assurance de base, la TVA et l\'assistance 24h/24. Les seuls frais supplémentaires sont les options que vous choisissez (GPS, siège bébé, conducteur supplémentaire, etc.).'
+    question: 'Y a-t-il des frais cachés dans vos tarifs de location ?',
+    answer: 'Non. Chez BNJ Luxe Cars, la transparence est essentielle : nos prix incluent l\'assurance de base, l\'assistance routière et l\'entretien. Aucun frais caché ne sera ajouté à votre facture.'
   }
 ];

@@ -6,15 +6,16 @@ import Link from 'next/link';
 import { ArrowUpRight, Facebook, Instagram, Linkedin } from 'lucide-react';
 
 const usefulLinks = [
-  { href: '/location/casablanca', label: 'Location voiture Casablanca' },
-  { href: '/location/suv-luxe', label: 'Location SUV luxe Maroc' },
-  { href: '/location/economique', label: 'Location voitures économiques' },
-  { href: '/location/luxe-casablanca', label: 'Location voiture de luxe Casablanca' },
+  { href: '/cars', label: 'Location voiture Casablanca' },
+  { href: '/cars?categories=SUV+%2F+4x4', label: 'Location SUV luxe Maroc' },
+  { href: '/cars?categories=Citadines+economique', label: 'Location voitures économiques' },
+  { href: '/cars?categories=Berlines+premium', label: 'Location voitures Berline Premium' },
+  { href: '/cars?categories=Voitures+de+luxe', label: 'Location voiture de luxe Casablanca' },
 ];
 
 const quickLinks = [
   { href: '/', label: 'Accueil' },
-  { href: '/voitures', label: 'Nos voitures' },
+  { href: '/cars', label: 'Nos voitures' },
   { href: '/faq', label: 'FAQ' },
   { href: '/contact', label: 'Contact' },
   { href: '/politique-confidentialite', label: 'Politique de confidentialité' },
@@ -48,7 +49,7 @@ const Footer = () => {
               />
             </Link>
             <p className="text-zinc-400 mt-4 text-sm leading-relaxed">
-              Profitez d un service de location de voiture simple, rapide et élégant à Casablanca et dans tout le Maroc.
+              Profitez d’un service de location de voiture simple, rapide et fiable avec BNJ Luxe Cars à Casablanca et partout au Maroc.
             </p>
           </div>
 
@@ -115,8 +116,8 @@ const Footer = () => {
 
         {/* Second Row: Copyright */}
         <div className="flex flex-col sm:flex-row justify-between items-center text-sm text-zinc-500 gap-4">
-          <p>&copy; {new Date().getFullYear()} BNJ LUXE. Tous droits réservés.</p>
-          <p>Créé par Nalik</p>
+          <p>&copy; {new Date().getFullYear()} BNJ LUXE CAR. Tous droits réservés.</p>
+          
         </div>
       </div>
       

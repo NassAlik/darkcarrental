@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { ChevronDown, ArrowRight, Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Link from "next/link";
+import Image from "next/image";
 
 const Navbar = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -35,9 +37,17 @@ const Navbar = () => {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <div className="text-white font-bold text-xl">
-              BNJ Luxe
-            </div>
+            <Link href="/" className="block">
+              <div className="relative w-40 h-15">
+                <Image
+                  src="/logo.jpeg"
+                  alt="BNJ Luxe Logo"
+                  fill
+                  className="object-contain"
+                  sizes="80px"
+                />
+              </div>
+            </Link>
           </div>
 
           {/* Desktop Navigation */}
@@ -70,25 +80,25 @@ const Navbar = () => {
                           className="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-xl border border-gray-100 py-2"
                         >
                           {item.dropdownItems?.map((dropdownItem) => (
-                            <a
+                            <Link
                               key={dropdownItem.name}
                               href={dropdownItem.href}
                               className="block px-4 py-2 text-gray-800 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200"
                             >
                               {dropdownItem.name}
-                            </a>
+                            </Link>
                           ))}
                         </motion.div>
                       )}
                     </AnimatePresence>
                   </div>
                 ) : (
-                  <a
+                  <Link
                     href={item.href}
                     className="text-white hover:text-blue-400 transition-colors duration-200"
                   >
                     {item.name}
-                  </a>
+                  </Link>
                 )}
               </div>
             ))}
@@ -96,20 +106,22 @@ const Navbar = () => {
 
           {/* CTA Button with Animated Arrow */}
           <div className="hidden md:flex">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full flex items-center space-x-2 transition-all duration-200 group"
-            >
-              <span>Réserver</span>
+            <Link href="/cars">
               <motion.div
-                className="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center"
-                whileHover={{ rotate: 45 }}
-                transition={{ duration: 0.2 }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full flex items-center space-x-2 transition-all duration-200 group cursor-pointer"
               >
-                <ArrowRight className="w-3 h-3" />
+                <span>Réserver</span>
+                <motion.div
+                  className="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center"
+                  whileHover={{ rotate: 45 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <ArrowRight className="w-3 h-3" />
+                </motion.div>
               </motion.div>
-            </motion.button>
+            </Link>
           </div>
 
           {/* Mobile menu button */}
@@ -164,43 +176,45 @@ const Navbar = () => {
                               className="mt-2 ml-4 space-y-2"
                             >
                               {item.dropdownItems?.map((dropdownItem) => (
-                                <a
+                                <Link
                                   key={dropdownItem.name}
                                   href={dropdownItem.href}
                                   className="block text-gray-300 hover:text-white transition-colors duration-200"
                                 >
                                   {dropdownItem.name}
-                                </a>
+                                </Link>
                               ))}
                             </motion.div>
                           )}
                         </AnimatePresence>
                       </div>
                     ) : (
-                      <a
+                      <Link
                         href={item.href}
                         className="block text-white hover:text-blue-400 transition-colors duration-200"
                       >
                         {item.name}
-                      </a>
+                      </Link>
                     )}
                   </div>
                 ))}
                 
                 {/* Mobile CTA Button */}
-                <motion.button
-                  whileTap={{ scale: 0.95 }}
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full flex items-center justify-center space-x-2 transition-all duration-200 mt-6"
-                >
-                  <span>Réserver</span>
+                <Link href="/cars" className="block">
                   <motion.div
-                    className="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center"
-                    whileHover={{ rotate: 45 }}
-                    transition={{ duration: 0.2 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full flex items-center justify-center space-x-2 transition-all duration-200 mt-6 cursor-pointer"
                   >
-                    <ArrowRight className="w-3 h-3" />
+                    <span>Réserver</span>
+                    <motion.div
+                      className="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center"
+                      whileHover={{ rotate: 45 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <ArrowRight className="w-3 h-3" />
+                    </motion.div>
                   </motion.div>
-                </motion.button>
+                </Link>
               </div>
             </motion.div>
           )}
