@@ -270,7 +270,7 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
                   </div>
                   
                   <a
-                    href={`https://wa.me/212123456789?text=Bonjour, je suis intéressé par la location de ${car.name}`}
+                    href={`https://wa.me/212665036561?text=Bonjour, je suis intéressé par la location de ${car.name}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full flex items-center justify-center bg-green-600/20 hover:bg-green-600/30 text-green-400 px-4 py-3 rounded-2xl text-sm font-medium transition-colors duration-200 border border-green-600/30"

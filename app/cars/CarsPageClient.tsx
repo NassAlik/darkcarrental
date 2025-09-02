@@ -7,6 +7,7 @@ import FilterBar, { FilterState } from '@/components/ui/FilterBar';
 import { Car, CarFilters, filterCars, parseFiltersFromSearchParams, countActiveFilters } from '@/data/CarData';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Loader2, AlertCircle } from 'lucide-react';
+import Link from 'next/link';
 
 interface CarsPageClientProps {
   initialCars: Car[];
@@ -185,17 +186,17 @@ export default function CarsPageClient({
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
-                  href="tel:+212123456789"
+                  href="https://wa.me/212665036561" 
                   className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-semibold transition-colors duration-200"
                 >
                   Appelez-nous
                 </a>
-                <a
+                <Link
                   href="/contact"
                   className="border border-gray-600 hover:border-gray-500 text-white px-8 py-3 rounded-full font-semibold transition-colors duration-200"
                 >
                   Nous contacter
-                </a>
+                </Link>
               </div>
             </div>
           </div>
