@@ -2,15 +2,9 @@
 
 import { Resend } from 'resend';
 import { z } from 'zod';
+import { PICKUP_LOCATIONS } from '@/types/car';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-
-// Define the airports as a const assertion
-const AIRPORTS = [
-  'Mohammed V International Airport (CMN)',
-  'Rabat-Salé Airport (RBA)', 
-  'Agadir-Al Massira Airport (AGA)'
-] as const;
 
 // Create the schema
 const reservationSchema = z.object({
@@ -18,11 +12,14 @@ const reservationSchema = z.object({
   email: z.string().email('Email invalide'),
   phone: z.string().min(8, 'Numéro de téléphone invalide'),
   pickupLocation: z.string().refine(
-    (val): val is typeof AIRPORTS[number] => AIRPORTS.includes(val as typeof AIRPORTS[number]),
+    (val): val is typeof PICKUP_LOCATIONS[number] => PICKUP_LOCATIONS.includes(val as typeof PICKUP_LOCATIONS[number]),
     { message: 'Veuillez sélectionner un lieu de prise en charge valide' }
   ),
   pickupDate: z.string().min(1, 'Date de prise en charge requise'),
-  returnLocation: z.string().min(2, 'Lieu de retour requis'),
+  returnLocation: z.string().refine(
+    (val): val is typeof PICKUP_LOCATIONS[number] => PICKUP_LOCATIONS.includes(val as typeof PICKUP_LOCATIONS[number]),
+    { message: 'Veuillez sélectionner un lieu de retour valide' }
+  ),
   returnDate: z.string().min(1, 'Date de retour requise'),
   message: z.string().optional(),
   carName: z.string(),

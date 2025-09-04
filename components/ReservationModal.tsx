@@ -16,7 +16,7 @@ interface ReservationModalProps {
 
 export default function ReservationModal({ isOpen, onClose, car }: ReservationModalProps) {
   const [isPending, startTransition] = useTransition();
-  const [mounted, setMounted] = useState(false); // 👈 needed for Next.js SSR
+  const [mounted, setMounted] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
     type: 'success' | 'error' | null;
     message: string;
@@ -29,7 +29,7 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
     phone: '',
     pickupLocation: '' as typeof PICKUP_LOCATIONS[number] | '',
     pickupDate: '',
-    returnLocation: '',
+    returnLocation: '' as typeof PICKUP_LOCATIONS[number] | '',
     returnDate: '',
     message: '',
   });
@@ -49,9 +49,18 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
       return;
     }
 
+    if (!formData.returnLocation) {
+      setSubmitStatus({
+        type: 'error',
+        message: 'Veuillez sélectionner un lieu de retour',
+      });
+      return;
+    }
+
     const reservationData: ReservationData = {
       ...formData,
       pickupLocation: formData.pickupLocation as typeof PICKUP_LOCATIONS[number],
+      returnLocation: formData.returnLocation as typeof PICKUP_LOCATIONS[number],
       carName: car.name,
       carPrice: `${car.price.amount} ${car.price.currency} / ${car.price.period}`,
       carCategory: car.category,
@@ -99,36 +108,36 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
     }
   };
 
-  if (!isOpen || !mounted) return null; // 👈 avoid SSR mismatch
+  if (!isOpen || !mounted) return null;
 
   return ReactDOM.createPortal(
     <div className="fixed inset-0 z-50 overflow-y-auto">
       {/* Backdrop */}
       <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
 
-      {/* Modal */}
-      <div className="relative min-h-screen flex items-center justify-center p-4">
-        <div className="relative bg-gray-900 border border-gray-800 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-          {/* Header */}
-          <div className="sticky top-0 bg-gray-900 border-b border-gray-800 px-6 py-4 flex items-center justify-between">
+      {/* Modal - Improved mobile responsiveness */}
+      <div className="relative min-h-screen flex items-center justify-center p-2 sm:p-4">
+        <div className="relative bg-gray-900 border border-gray-800 rounded-lg sm:rounded-2xl w-full max-w-2xl max-h-[95vh] sm:max-h-[90vh] overflow-y-auto">
+          {/* Header - Better mobile spacing */}
+          <div className="sticky top-0 bg-gray-900 border-b border-gray-800 px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
             <div>
-              <h2 className="text-2xl font-bold text-white">Réserver cette voiture</h2>
-              <p className="text-gray-400 text-sm mt-1">
+              <h2 className="text-lg sm:text-2xl font-bold text-white">Réserver cette voiture</h2>
+              <p className="text-gray-400 text-xs sm:text-sm mt-1">
                 {car.name} - {car.price.amount} {car.price.currency} / {car.price.period}
               </p>
             </div>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-white transition-colors p-2"
+              className="text-gray-400 hover:text-white transition-colors p-1 sm:p-2"
             >
-              <X className="w-6 h-6" />
+              <X className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
           </div>
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="p-6 space-y-6">
+          {/* Form - Improved mobile spacing */}
+          <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 sm:space-y-6">
             {submitStatus.type && (
-              <div className={`p-4 rounded-lg border ${
+              <div className={`p-3 sm:p-4 rounded-lg border text-sm ${
                 submitStatus.type === 'success' 
                   ? 'bg-green-900/50 border-green-700 text-green-300' 
                   : 'bg-red-900/50 border-red-700 text-red-300'
@@ -138,13 +147,13 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
             )}
 
             {/* Personal Information */}
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-                <User className="w-5 h-5 text-blue-400" />
+            <div className="space-y-3 sm:space-y-4">
+              <h3 className="text-base sm:text-lg font-semibold text-white flex items-center gap-2">
+                <User className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400" />
                 Informations personnelles
               </h3>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-2">
                     Nom complet *
@@ -154,12 +163,12 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
                     name="fullName"
                     value={formData.fullName}
                     onChange={handleChange}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     placeholder="Votre nom complet"
                     required
                   />
                   {submitStatus.fieldErrors?.fullName && (
-                    <p className="text-red-400 text-sm mt-1">{submitStatus.fieldErrors.fullName[0]}</p>
+                    <p className="text-red-400 text-xs sm:text-sm mt-1">{submitStatus.fieldErrors.fullName[0]}</p>
                   )}
                 </div>
 
@@ -172,12 +181,12 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     placeholder="+212 6XX XX XX XX"
                     required
                   />
                   {submitStatus.fieldErrors?.phone && (
-                    <p className="text-red-400 text-sm mt-1">{submitStatus.fieldErrors.phone[0]}</p>
+                    <p className="text-red-400 text-xs sm:text-sm mt-1">{submitStatus.fieldErrors.phone[0]}</p>
                   )}
                 </div>
               </div>
@@ -191,24 +200,24 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   placeholder="votre.email@exemple.com"
                   required
                 />
                 {submitStatus.fieldErrors?.email && (
-                  <p className="text-red-400 text-sm mt-1">{submitStatus.fieldErrors.email[0]}</p>
+                  <p className="text-red-400 text-xs sm:text-sm mt-1">{submitStatus.fieldErrors.email[0]}</p>
                 )}
               </div>
             </div>
 
             {/* Pickup Info */}
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-                <MapPin className="w-5 h-5 text-blue-400" />
+            <div className="space-y-3 sm:space-y-4">
+              <h3 className="text-base sm:text-lg font-semibold text-white flex items-center gap-2">
+                <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400" />
                 Prise en charge
               </h3>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-2">
                     Lieu de prise en charge *
@@ -217,12 +226,12 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
                     name="pickupLocation"
                     value={formData.pickupLocation}
                     onChange={handleChange}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full appearance-none bg-gray-800 border border-gray-700 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     required
                   >
                     <option value="">Sélectionner un aéroport</option>
                     {PICKUP_LOCATIONS.map((location) => (
-                      <option key={location} value={location}>
+                      <option key={location} value={location} className="text-sm sm:text-base">
                         {location}
                       </option>
                     ))}
@@ -238,7 +247,7 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
                     name="pickupDate"
                     value={formData.pickupDate}
                     onChange={handleChange}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     required
                   />
                 </div>
@@ -246,26 +255,34 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
             </div>
 
             {/* Return Info */}
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-blue-400" />
+            <div className="space-y-3 sm:space-y-4">
+              <h3 className="text-base sm:text-lg font-semibold text-white flex items-center gap-2">
+                <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400" />
                 Retour
               </h3>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-2">
                     Lieu de retour *
                   </label>
-                  <input
-                    type="text"
+                  <select
                     name="returnLocation"
                     value={formData.returnLocation}
                     onChange={handleChange}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="Adresse de retour"
+                    className="w-full appearance-none bg-gray-800 border border-gray-700 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     required
-                  />
+                  >
+                    <option value="">Sélectionner un aéroport</option>
+                    {PICKUP_LOCATIONS.map((location) => (
+                      <option key={location} value={location} className="text-sm sm:text-base">
+                        {location}
+                      </option>
+                    ))}
+                  </select>
+                  {submitStatus.fieldErrors?.returnLocation && (
+                    <p className="text-red-400 text-xs sm:text-sm mt-1">{submitStatus.fieldErrors.returnLocation[0]}</p>
+                  )}
                 </div>
 
                 <div>
@@ -277,7 +294,7 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
                     name="returnDate"
                     value={formData.returnDate}
                     onChange={handleChange}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     required
                   />
                 </div>
@@ -294,18 +311,18 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
-                rows={4}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                rows={3}
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
                 placeholder="Avez-vous des demandes particulières ou des questions ?"
               />
             </div>
 
-            {/* Actions */}
-            <div className="flex gap-4 pt-4">
+            {/* Actions - Improved mobile buttons */}
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4">
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 bg-gray-700 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-200"
+                className="order-2 sm:order-1 flex-1 bg-gray-700 hover:bg-gray-600 text-white px-4 sm:px-6 py-3 sm:py-3 rounded-lg font-semibold text-sm sm:text-base transition-colors duration-200"
                 disabled={isPending}
               >
                 Annuler
@@ -313,17 +330,19 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
               <button
                 type="submit"
                 disabled={isPending}
-                className="flex-1 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-600/50 text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-200 flex items-center justify-center gap-2"
+                className="order-1 sm:order-2 flex-1 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-600/50 text-white px-4 sm:px-6 py-3 sm:py-3 rounded-lg font-semibold text-sm sm:text-base transition-colors duration-200 flex items-center justify-center gap-2"
               >
                 {isPending ? (
                   <>
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                    Envoi en cours...
+                    <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 animate-spin" />
+                    <span className="hidden xs:inline">Envoi en cours...</span>
+                    <span className="xs:hidden">Envoi...</span>
                   </>
                 ) : (
                   <>
-                    <Car className="w-5 h-5" />
-                    Envoyer la demande
+                    <Car className="w-4 h-4 sm:w-5 sm:h-5" />
+                    <span className="hidden xs:inline">Envoyer la demande</span>
+                    <span className="xs:hidden">Envoyer</span>
                   </>
                 )}
               </button>
@@ -332,6 +351,6 @@ export default function ReservationModal({ isOpen, onClose, car }: ReservationMo
         </div>
       </div>
     </div>,
-    document.body // 👈 mounts outside the card
+    document.body
   );
 }

@@ -14,7 +14,7 @@ const HowItWorksSection = () => {
         {/* Section Header */}
         <SectionHeader
           smallText="Comment ça marche"
-          title="Comment louer une voiture avec Diamonds Blue Auto ?"
+          title="Comment louer une voiture avec BNJ Luxe Cars ?"
         />
 
         <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">

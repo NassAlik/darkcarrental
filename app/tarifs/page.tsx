@@ -79,7 +79,7 @@ export default function Tarifs() {
           <div className="w-full space-y-16">
             {/* Tarif content section */}
               <section>
-                <PricingCalculator className="max-w-md mx-auto" />
+                {/*<PricingCalculator className="max-w-md mx-auto" />*/}
               </section>
     
             {/* Why Choose Us Section */}

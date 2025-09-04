@@ -45,8 +45,24 @@ const Testimonial = () => {
             <div className="relative overflow-hidden mb-8">
               <Swiper
                 modules={[Navigation, A11y]}
-                spaceBetween={24}
-                slidesPerView={3}
+                // CHANGED THIS: Make it responsive
+                breakpoints={{
+                  // Mobile (default)
+                  0: {
+                    slidesPerView: 1,
+                    spaceBetween: 16,
+                  },
+                  // Small tablets
+                  640: {
+                    slidesPerView: 2,
+                    spaceBetween: 20,
+                  },
+                  // Desktop
+                  1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 24,
+                  },
+                }}
                 loop={true}
                 loopAdditionalSlides={2}
                 centeredSlides={false}

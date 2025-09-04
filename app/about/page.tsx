@@ -142,7 +142,6 @@ export default function About() {
       />
 
       
-      {/* You can add more sections here */}
     </main>
   );
 }

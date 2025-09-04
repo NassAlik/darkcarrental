@@ -46,13 +46,29 @@ const TestimonialSection = () => {
               <Swiper
                 modules={[Navigation, A11y]}
                 spaceBetween={24}
-                slidesPerView={3}
                 loop={true}
                 loopAdditionalSlides={2}
                 centeredSlides={false}
                 navigation={{
                   nextEl: '.swiper-button-next-testimonials',
                   prevEl: '.swiper-button-prev-testimonials',
+                }}
+                breakpoints={{
+                  // Mobile: 1 slide
+                  320: {
+                    slidesPerView: 1,
+                    spaceBetween: 16,
+                  },
+                  // Small tablet: 2 slides
+                  640: {
+                    slidesPerView: 2,
+                    spaceBetween: 20,
+                  },
+                  // Large tablet and desktop: 3 slides
+                  1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 24,
+                  },
                 }}
                 className="testimonials-swiper"
               >

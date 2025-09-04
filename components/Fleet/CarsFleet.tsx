@@ -28,7 +28,29 @@ const CarsFleet = () => {
           <Swiper
             modules={[Navigation, Pagination, A11y]}
             spaceBetween={32}
-            slidesPerView={4}
+            // CHANGED THIS LINE: Make it responsive
+            breakpoints={{
+              // Mobile (default)
+              0: {
+                slidesPerView: 1,
+                spaceBetween: 16,
+              },
+              // Small tablets
+              640: {
+                slidesPerView: 2,
+                spaceBetween: 24,
+              },
+              // Medium tablets
+              768: {
+                slidesPerView: 3,
+                spaceBetween: 28,
+              },
+              // Desktop
+              1024: {
+                slidesPerView: 4,
+                spaceBetween: 32,
+              },
+            }}
             loop={true}
             loopAdditionalSlides={2}
             centeredSlides={false}

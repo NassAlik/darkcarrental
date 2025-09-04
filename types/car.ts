@@ -26,11 +26,18 @@ export const toReservationCar = (car: Car): ReservationCar => ({
   slug: car.slug,
 });
 
-// Export the pickup locations for components (keep this simple)
+// Export the pickup locations for components - UPDATED with all airports
 export const PICKUP_LOCATIONS = [
-  'Mohammed V International Airport (CMN)',
-  'Rabat-Salé Airport (RBA)', 
-  'Agadir-Al Massira Airport (AGA)'
+  'Casablanca Mohammed V Airport (CMN)',
+  'Marrakech Airport (RAK)', 
+  'Agadir Airport (AGA)',
+  'Tangier Ibn Battuta Airport (TNG)',
+  'Rabat-Salé Airport (RBA)',
+  'Oujda Airport (OUD)',
+  'Fes Airport (FEZ)',
+  'Nador Al-Aroui Airport (NDR)',
+  'Dakhla Airport (VIL)',
+  'Essaouira Mogador Airport (ESU)'
 ] as const;
 
 export type PickupLocation = typeof PICKUP_LOCATIONS[number];

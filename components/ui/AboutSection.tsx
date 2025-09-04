@@ -75,7 +75,7 @@ const AboutSection = ({
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.4 }}
                 viewport={{ once: true }}
-                className="absolute -bottom-20 -right-30 z-20"
+                className="hidden sm:flex justify-center lg:absolute lg:-bottom-20 lg:-right-24 z-20"
               >
                 <div className="w-60 h-100 rounded-[45%] overflow-hidden bg-gradient-to-br from-blue-600/30 to-purple-600/30 backdrop-blur-sm border border-white/20 shadow-2xl">
                   <Image
@@ -176,7 +176,7 @@ const AboutSection = ({
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.7 }}
               viewport={{ once: true }}
-              className="pt-6"
+              className="pt-6 flex justify-center sm:justify-start"
             >
               <Link
                 href={buttonLink}

@@ -31,13 +31,19 @@ const Navbar = () => {
     { name: 'Contact', href: '/contact', hasDropdown: false },
   ];
 
+  // Function to close mobile menu
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+    setIsDropdownOpen(false); // Also close dropdown when closing mobile menu
+  };
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <Link href="/" className="block">
+            <Link href="/" className="block" onClick={closeMobileMenu}>
               <div className="relative w-40 h-15">
                 <Image
                   src="/logo.jpeg"
@@ -179,6 +185,7 @@ const Navbar = () => {
                                 <Link
                                   key={dropdownItem.name}
                                   href={dropdownItem.href}
+                                  onClick={closeMobileMenu} // 🔥 Close menu on dropdown link click
                                   className="block text-gray-300 hover:text-white transition-colors duration-200"
                                 >
                                   {dropdownItem.name}
@@ -191,6 +198,7 @@ const Navbar = () => {
                     ) : (
                       <Link
                         href={item.href}
+                        onClick={closeMobileMenu} // 🔥 Close menu on regular link click
                         className="block text-white hover:text-blue-400 transition-colors duration-200"
                       >
                         {item.name}
@@ -200,7 +208,7 @@ const Navbar = () => {
                 ))}
                 
                 {/* Mobile CTA Button */}
-                <Link href="/cars" className="block">
+                <Link href="/cars" onClick={closeMobileMenu} className="block"> {/* 🔥 Close menu on CTA click */}
                   <motion.div
                     whileTap={{ scale: 0.95 }}
                     className="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full flex items-center justify-center space-x-2 transition-all duration-200 mt-6 cursor-pointer"
