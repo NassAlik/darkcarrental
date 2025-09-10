@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Facebook, Instagram, Linkedin } from 'lucide-react';
+import { ArrowUpRight, Facebook, Instagram, Linkedin } from 'lucide-react'; 
 
 const usefulLinks = [
   { href: '/cars', label: 'Location voiture Casablanca' },
@@ -22,9 +22,9 @@ const quickLinks = [
 ];
 
 const socialLinks = [
-    { href: '#', icon: Facebook, label: 'Facebook' },
-    { href: '#', icon: Instagram, label: 'Instagram' },
-    { href: '#', icon: Linkedin, label: 'LinkedIn' },
+    { href: 'https://www.facebook.com/share/16y3nic8nP/?mibextid=wwXIfr', icon: Facebook, label: 'Facebook' },
+    { href: 'https://www.instagram.com/bnjluxecar?igsh=empjeXRseXdvN3I4', icon: Instagram, label: 'Instagram' },
+    { href: 'https://www.tiktok.com/@bnjluxecar?_t=ZN-8zYlmHm3T9i&_r=1', icon: 'tiktok', label: 'TikTok' }, 
 ];
 
 
@@ -41,7 +41,7 @@ const Footer = () => {
           <div className="lg:col-span-1">
             <Link href="/" className="inline-block">
               <Image 
-                src="/logo.jpeg"
+                src="/logo-white.png"
                 alt="BNJ LUXE logo"
                 width={180}
                 height={50}
@@ -101,13 +101,27 @@ const Footer = () => {
                 <ArrowUpRight size={20} className="text-white" />
               </button>
             </form>
+            
             <div className="flex items-center gap-4 mt-6">
                 {socialLinks.map((social) => (
-                    <Link key={social.label} href={social.href} aria-label={social.label} className="text-zinc-400 hover:text-white transition-colors border border-zinc-700 rounded-full p-2.5 hover:bg-zinc-800">
-                        <social.icon size={18} />
+                    <Link key={social.label} href={social.href} aria-label={social.label}  target="_blank" rel="noopener noreferrer"
+                      className="text-zinc-400 hover:text-white transition-colors border border-zinc-700 rounded-full p-2.5 hover:bg-zinc-800">
+                        {social.icon === 'tiktok' ? (
+                            <Image
+                                src="/tik-tok.svg"
+                                alt="TikTok"
+                                width={18}
+                                height={18}
+                                className="object-contain"
+                                style={{ width: 18, height: 18 }}
+                            />
+                        ) : (
+                            <social.icon size={18} />
+                        )}
                     </Link>
                 ))}
             </div>
+
           </div>
         </div>
 

@@ -57,7 +57,7 @@ export const carData: Car[] = [
     id: "dacia-sandero-stepway-manuel",
     slug: "dacia-sandero-stepway-manuel",
     name: "Dacia Sandero Stepway Manuel",
-    category: "SUV / 4x4",
+    category: "Voitures compactes",
     image: "/cars/dacia-sandero-stepway-manuel.png",
     price: {
       amount: 329,
@@ -116,7 +116,7 @@ export const carData: Car[] = [
     id: "dacia-sandero-stepway-auto",
     slug: "dacia-sandero-stepway-automatique",
     name: "Dacia Sandero Stepway Automatique",
-    category: "SUV / 4x4",
+    category: "Voitures compactes",
     image: "/cars/dacia-sandero-stepway-auto.png",
     price: {
       amount: 399,
@@ -233,7 +233,7 @@ export const carData: Car[] = [
   {
     id: "renault-arkana",
     slug: "renault-arkana",
-    name: "Renault Arkana",
+    name: "Renault Arkana Alpine ",
     category: "SUV / 4x4",
     image: "/cars/renault-arkana.png",
     price: {
@@ -242,12 +242,12 @@ export const carData: Car[] = [
       period: "Jour"
     },
     transmission: "Automatique",
-    engine: "Hybride",
+    engine: "Essence/Hybride",
     specs: [
       {
         icon: "engine",
         label: "Moteur",
-        value: "Hybride"
+        value: "Essence/Hybride"
       },
       {
         icon: "transmission",
@@ -256,9 +256,9 @@ export const carData: Car[] = [
       }
     ],
     description: "SUV coupé hybride alliant élégance et efficacité énergétique pour une conduite moderne.",
-    features: ["Motorisation hybride", "Easy Link", "Toit panoramique", "Feux LED Matrix"],
+    features: ["Motorisation Essence/Hybride", "Easy Link", "Toit panoramique", "Feux LED Matrix"],
     generalInfo: {
-      model: "Arkana Hybride",
+      model: "Arkana Alpine Hybride",
       doors: "5 portes",
       passengers: "5 places",
       baggage: "3-4 valises",
@@ -379,7 +379,7 @@ export const carData: Car[] = [
     features: ["Coffre spacieux", "Consommation économique", "Entretien accessible", "Confort de conduite"],
     generalInfo: {
       model: "Logan Manuel",
-      doors: "4 portes",
+      doors: "5 portes",
       passengers: "5 places",
       baggage: "3-4 valises",
       airConditioning: "Manuelle",
@@ -415,7 +415,7 @@ export const carData: Car[] = [
     id: "renault-clio-5-alpine-manuel",
     slug: "renault-clio-5-alpine-manuel",
     name: "Renault Clio 5 Alpine Manuel",
-    category: "Voitures compactes",
+    category: "Citadines economique",
     image: "/cars/renault-clio-5-alpine-manuel.png",
     price: {
       amount: 449,
@@ -474,7 +474,7 @@ export const carData: Car[] = [
     id: "renault-clio-5-alpine-auto",
     slug: "renault-clio-5-alpine-automatique",
     name: "Renault Clio 5 Alpine Automatique",
-    category: "Voitures compactes",
+    category: "Citadines economique",
     image: "/cars/renault-clio-5-alpine-auto.png",
     price: {
       amount: 519,
@@ -482,7 +482,7 @@ export const carData: Car[] = [
       period: "Jour"
     },
     transmission: "Automatique",
-    engine: "Diesel",
+    engine: "Essence",
     specs: [
       {
         icon: "engine",
@@ -498,7 +498,7 @@ export const carData: Car[] = [
     description: "Clio Alpine avec transmission automatique pour un parfait équilibre entre sport et confort.",
     features: ["Finition Alpine", "Boîte automatique", "Sièges sport", "Échappement sport"],
     generalInfo: {
-      model: "Clio 5 Alpine Auto",
+      model: "Clio 5 Alpine",
       doors: "5 portes",
       passengers: "5 places",
       baggage: "2 valises",
@@ -534,7 +534,7 @@ export const carData: Car[] = [
   {
     id: "renault-austral-hybride",
     slug: "renault-austral-hybride",
-    name: "Renault Austral Hybride",
+    name: "Renault Austral",
     category: "SUV / 4x4",
     image: "/cars/renault-austral-hybride.png",
     price: {
@@ -543,12 +543,12 @@ export const carData: Car[] = [
       period: "Jour"
     },
     transmission: "Automatique",
-    engine: "Hybride",
+    engine: "Essence/Hybride",
     specs: [
       {
         icon: "engine",
         label: "Moteur",
-        value: "Hybride"
+        value: "Essence/Hybride"
       },
       {
         icon: "transmission",
@@ -559,7 +559,7 @@ export const carData: Car[] = [
     description: "SUV nouvelle génération avec technologie hybride avancée et design moderne.",
     features: ["Motorisation hybride E-Tech", "OpenR Link", "Toit panoramique", "Conduite autonome niveau 2"],
     generalInfo: {
-      model: "Austral Hybride",
+      model: "Austral Alpine",
       doors: "5 portes",
       passengers: "5 places",
       baggage: "3-4 valises",
@@ -590,65 +590,7 @@ export const carData: Car[] = [
       comfort: ["Climatisation tri-zone", "Motorisation E-Tech", "Toit panoramique", "Suspension adaptative"]
     }
   },
-  {
-    id: "renault-austral-essence",
-    slug: "renault-austral-essence",
-    name: "Renault Austral Essence",
-    category: "SUV / 4x4",
-    image: "/cars/renault-austral-essence.png",
-    price: {
-      amount: 799,
-      currency: "DH",
-      period: "Jour"
-    },
-    transmission: "Automatique",
-    engine: "Essence",
-    specs: [
-      {
-        icon: "engine",
-        label: "Moteur",
-        value: "Essence"
-      },
-      {
-        icon: "transmission",
-        label: "Boite",
-        value: "Automatique"
-      }
-    ],
-    description: "SUV élégant avec moteur essence performant et technologies connectées.",
-    features: ["Moteur TCe", "OpenR Link", "Caméra 360°", "Aide au stationnement"],
-    generalInfo: {
-      model: "Austral Essence",
-      doors: "5 portes",
-      passengers: "5 places",
-      baggage: "3-4 valises",
-      airConditioning: "Automatique bi-zone",
-      year: "2024"
-    },
-    serviceFeatures: [
-      {
-        icon: "support",
-        label: "Assistance 24h/24 à Casablanca et aéroport",
-        description: "Support technique et dépannage disponible"
-      },
-      {
-        icon: "cancel",
-        label: "Annulation gratuite jusqu'à 24h avant",
-        description: "Flexibilité totale pour vos réservations"
-      },
-      {
-        icon: "payment",
-        label: "Réservez en ligne, payez à la livraison",
-        description: "Paiement sécurisé et flexible"
-      }
-    ],
-    equipment: {
-      interior: ["Sièges tissu premium", "Volant cuir", "Console moderne", "Finitions qualité"],
-      technology: ["OpenR Link 9.3'", "Apple CarPlay", "Android Auto", "Caméra 360°", "Bluetooth"],
-      safety: ["ABS/ESP", "Airbags multiples", "Assistance parking", "Régulateur adaptatif"],
-      comfort: ["Climatisation bi-zone", "Jantes alliage 19'", "Vitres teintées", "Direction progressive"]
-    }
-  },
+ 
   {
     id: "hyundai-creta",
     slug: "hyundai-creta",
@@ -711,7 +653,7 @@ export const carData: Car[] = [
   {
     id: "hyundai-tucson-diesel",
     slug: "hyundai-tucson-diesel",
-    name: "Hyundai Tucson Diesel",
+    name: "Hyundai Tucson",
     category: "SUV / 4x4",
     image: "/cars/hyundai-tucson-diesel.png",
     price: {
@@ -736,7 +678,7 @@ export const carData: Car[] = [
     description: "SUV familial premium avec motorisation diesel efficace et équipements haut de gamme.",
     features: ["Design distinctif", "SmartSense", "Écran panoramique", "Système audio Bose"],
     generalInfo: {
-      model: "Tucson Diesel",
+      model: "Tucson",
       doors: "5 portes",
       passengers: "5 places",
       baggage: "3-4 valises",
@@ -770,34 +712,34 @@ export const carData: Car[] = [
 
   // Additional Voitures compactes
   {
-    id: "peugeot-208-hybride",
-    slug: "peugeot-208-hybride",
-    name: "Peugeot 208 Hybride",
-    category: "Voitures compactes",
+    id: "peugeot-208-manuelle",
+    slug: "peugeot-208-manuelle",
+    name: "Peugeot 208",
+    category: "Citadines economique",
     image: "/cars/peugeot-208-hybride.png",
     price: {
       amount: 479,
       currency: "DH",
       period: "Jour"
     },
-    transmission: "Automatique",
-    engine: "Hybride",
+    transmission: "Manuelle",
+    engine: "Diesel",
     specs: [
       {
         icon: "engine",
         label: "Moteur",
-        value: "Hybride"
+        value: "Diesel"
       },
       {
         icon: "transmission",
         label: "Boite",
-        value: "Automatique"
+        value: "Manuelle"
       }
     ],
-    description: "Citadine hybride moderne alliant efficacité énergétique et style français distinctif.",
-    features: ["Motorisation hybride", "Peugeot i-Cockpit", "Feux LED", "Conduite semi-autonome"],
+    description: "Citadine moderne alliant efficacité énergétique et style français distinctif.",
+    features: ["Motorisation Diesel", "Peugeot i-Cockpit", "Feux LED", "Conduite semi-autonome"],
     generalInfo: {
-      model: "208 Hybride",
+      model: "208 Diesel",
       doors: "5 portes",
       passengers: "5 places",
       baggage: "1-2 valises",
@@ -808,7 +750,7 @@ export const carData: Car[] = [
       {
         icon: "support",
         label: "Assistance 24h/24 à Casablanca et aéroport",
-        description: "Support technique hybride Peugeot"
+        description: "Support technique Peugeot"
       },
       {
         icon: "cancel",
@@ -829,10 +771,10 @@ export const carData: Car[] = [
     }
   },
   {
-    id: "peugeot-208-essence",
-    slug: "peugeot-208-essence",
-    name: "Peugeot 208 Essence",
-    category: "Voitures compactes",
+    id: "peugeot-208-hybride",
+    slug: "peugeot-208-hybride",
+    name: "Peugeot 208 Hybride",
+    category: "Citadines economique",
     image: "/cars/peugeot-208-essence.png",
     price: {
       amount: 429,
@@ -840,12 +782,12 @@ export const carData: Car[] = [
       period: "Jour"
     },
     transmission: "Automatique",
-    engine: "Essence",
+    engine: "Essence/Hybride",
     specs: [
       {
         icon: "engine",
         label: "Moteur",
-        value: "Essence"
+        value: "Essence/Hybride"
       },
       {
         icon: "transmission",
@@ -854,9 +796,9 @@ export const carData: Car[] = [
       }
     ],
     description: "Citadine essence dynamique avec design moderne et équipements connectés.",
-    features: ["Moteur PureTech", "Peugeot i-Cockpit", "Aide au stationnement", "Feux de jour LED"],
+    features: ["Moteur PureTech hybride", "Peugeot i-Cockpit", "Aide au stationnement", "Feux de jour LED"],
     generalInfo: {
-      model: "208 Essence",
+      model: "208 hybride",
       doors: "5 portes",
       passengers: "5 places",
       baggage: "1-2 valises",
@@ -891,7 +833,7 @@ export const carData: Car[] = [
     id: "hyundai-accent",
     slug: "hyundai-accent",
     name: "Hyundai Accent",
-    category: "Voitures compactes",
+    category: "Citadines economique",
     image: "/cars/hyundai-accent.png",
     price: {
       amount: 399,
@@ -916,7 +858,7 @@ export const carData: Car[] = [
     features: ["Design moderne", "Écran tactile", "Caméra de recul", "Bluetooth"],
     generalInfo: {
       model: "Accent",
-      doors: "4 portes",
+      doors: "5 portes",
       passengers: "5 places",
       baggage: "2-3 valises",
       airConditioning: "Automatique",
@@ -951,7 +893,7 @@ export const carData: Car[] = [
   {
     id: "volkswagen-golf-8-normal",
     slug: "volkswagen-golf-8-normal",
-    name: "Volkswagen Golf 8 Normal",
+    name: "Volkswagen Golf 8 ",
     category: "Voitures compactes",
     image: "/cars/volkswagen-golf-8-normal.png",
     price: {
@@ -1069,7 +1011,7 @@ export const carData: Car[] = [
   {
     id: "volkswagen-golf-8-r",
     slug: "volkswagen-golf-8-r",
-    name: "Volkswagen Golf 8 Pack R",
+    name: "Volkswagen Golf 8 R",
     category: "Voitures compactes",
     image: "/cars/volkswagen-golf-8-r.png",
     price: {
@@ -1126,12 +1068,72 @@ export const carData: Car[] = [
     }
   },
 
+  {
+  id: "volkswagen-golf-8-5-r",
+  slug: "volkswagen-golf-8-5-r",
+  name: "Volkswagen Golf 8.5 R",
+  category: "Voitures compactes",
+  image: "/cars/volkswagen-golf-8-5-r.png",
+  price: {
+    amount: 899,
+    currency: "DH",
+    period: "Jour"
+  },
+  transmission: "Automatique",
+  engine: "Essence",
+  specs: [
+    {
+      icon: "engine",
+      label: "Moteur",
+      value: "Essence"
+    },
+    {
+      icon: "transmission",
+      label: "Boite",
+      value: "Automatique"
+    }
+  ],
+  description: "La Golf 8.5 R, version restylée avec des performances exceptionnelles et un design raffiné pour une expérience de conduite ultime.",
+  features: ["Pack R Performance", "4Motion AWD", "DCC suspension", "Mode Race", "Akrapović"],
+  generalInfo: {
+    model: "Golf 8.5 R",
+    doors: "5 portes",
+    passengers: "5 places",
+    baggage: "2-3 valises",
+    airConditioning: "Automatique tri-zone",
+    year: "2024"
+  },
+  serviceFeatures: [
+    {
+      icon: "support",
+      label: "Assistance 24h/24 à Casablanca et aéroport",
+      description: "Service Volkswagen R Performance"
+    },
+    {
+      icon: "cancel",
+      label: "Annulation gratuite jusqu'à 24h avant",
+      description: "Flexibilité totale pour vos réservations"
+    },
+    {
+      icon: "payment",
+      label: "Réservez en ligne, payez à la livraison",
+      description: "Paiement sécurisé et flexible"
+    }
+  ],
+  equipment: {
+    interior: ["Sièges sport R cuir/Alcantara", "Digital Cockpit R Pro", "Volant sport R perforé", "Pédalier aluminium", "Finitions carbone"],
+    technology: ["Car-Net R Pro", "Écran 12'", "Navigation Pro 3D", "Apple CarPlay sans fil", "Harman Kardon Premium", "We Connect Plus"],
+    safety: ["ABS/ESP R Performance", "IQ.DRIVE MAX", "Airbags 9x", "Travel Assist 2.0", "Emergency Assist Plus", "Park Assist Pro"],
+    comfort: ["Climatisation tri-zone", "DCC suspension adaptative", "Jantes Estoril R 19'", "Échappement Akrapović", "LED Matrix IQ.LIGHT", "Toit ouvrant panoramique"]
+  }
+},
+
   // Berlines premium - Audi A3 S-Line
   {
     id: "audi-a3-s-line",
     slug: "audi-a3-s-line",
     name: "Audi A3 S-Line",
-    category: "Berlines premium",
+    category: "Voitures compactes",
     image: "/cars/audi-a3-s-line.png",
     price: {
       amount: 749,
@@ -1156,7 +1158,7 @@ export const carData: Car[] = [
     features: ["Finition S-Line", "Virtual Cockpit Plus", "MMI Navigation", "Système audio Audi"],
     generalInfo: {
       model: "A3 S-Line",
-      doors: "4 portes",
+      doors: "5 portes",
       passengers: "5 places",
       baggage: "2-3 valises",
       airConditioning: "Automatique bi-zone",
@@ -1180,7 +1182,7 @@ export const carData: Car[] = [
       },
       {
         icon: "delivery",
-        label: "Livraison gratuite à Casablanca",
+        label: "Livraison gratuite à l'aéroport Mohammed V Casablanca",
         description: "Service de livraison inclus dans le prix"
       }
     ],
@@ -1191,6 +1193,65 @@ export const carData: Car[] = [
       comfort: ["Climatisation bi-zone", "Suspension sport S-Line", "Jantes S-Line 18'", "LED Premium"]
     }
   },
+  {
+  id: "audi-a3-berline-automatique-diesel",
+  slug: "audi-a3-berline-automatique-diesel",
+  name: "Audi A3 Berline",
+  category: "Berlines premium",
+  image: "/cars/audi-a3-berline-automatique-diesel.png",
+  price: {
+    amount: 649,
+    currency: "DH",
+    period: "Jour"
+  },
+  transmission: "Automatique",
+  engine: "Diesel",
+  specs: [
+    {
+      icon: "engine",
+      label: "Moteur",
+      value: "Diesel TDI"
+    },
+    {
+      icon: "transmission",
+      label: "Boite",
+      value: "Automatique S tronic"
+    }
+  ],
+  description: "L'Audi A3 Berline alliant l'élégance du design Audi et l'efficacité du moteur diesel, parfaite pour les trajets urbains et autoroutiers.",
+  features: ["Design Audi", "S tronic", "Virtual Cockpit", "MMI", "LED"],
+  generalInfo: {
+    model: "A3 Berline TDI",
+    doors: "4 portes",
+    passengers: "5 places",
+    baggage: "2-3 valises",
+    airConditioning: "Automatique",
+    year: "2024"
+  },
+  serviceFeatures: [
+    {
+      icon: "support",
+      label: "Assistance 24h/24 à Casablanca et aéroport",
+      description: "Service Audi premium"
+    },
+    {
+      icon: "cancel",
+      label: "Annulation gratuite jusqu'à 24h avant",
+      description: "Flexibilité totale pour vos réservations"
+    },
+    {
+      icon: "payment",
+      label: "Réservez en ligne, payez à la livraison",
+      description: "Paiement sécurisé et flexible"
+    }
+  ],
+  equipment: {
+    interior: ["Sièges tissu sport", "Virtual Cockpit", "Volant sport 3 branches", "Finitions aluminium", "Éclairage d'ambiance"],
+    technology: ["MMI Navigation", "Écran 10.1'", "Audi connect", "Apple CarPlay", "Android Auto", "Audi Phone Box"],
+    safety: ["ABS/ESP", "Audi pre sense front", "Airbags multiples", "Assistant de maintien de voie", "Régulateur adaptatif"],
+    comfort: ["Climatisation automatique", "Jantes alliage 17'", "Vitres électriques", "Rétroviseurs électriques", "LED avant/arrière", "Capteurs de stationnement"]
+  }
+},
 
   // SUV / 4x4 - Audi Q3 S-Line
   {
@@ -1246,7 +1307,7 @@ export const carData: Car[] = [
       },
       {
         icon: "delivery",
-        label: "Livraison gratuite à Casablanca",
+        label: "Livraison gratuite à l'aéroport Mohammed V Casablanca",
         description: "Service de livraison inclus dans le prix"
       }
     ],
@@ -1312,7 +1373,7 @@ export const carData: Car[] = [
       },
       {
         icon: "delivery",
-        label: "Livraison gratuite partout au Maroc",
+        label: "Livraison gratuite à l'aéroport Mohammed V Casablanca",
         description: "Service de livraison premium inclus"
       },
       {
@@ -1707,7 +1768,7 @@ export const carData: Car[] = [
       },
       {
         icon: "delivery",
-        label: "Livraison gratuite partout au Maroc",
+        label: "Livraison gratuite à l'aéroport Mohammed V Casablanca",
         description: "Service de livraison premium inclus"
       },
       {
@@ -1873,7 +1934,7 @@ export const carData: Car[] = [
     features: ["Design berline", "MBUX", "Mercedes me connect", "Pack LED"],
     generalInfo: {
       model: "Classe A Berline",
-      doors: "4 portes",
+      doors: "5 portes",
       passengers: "5 places",
       baggage: "3 valises",
       airConditioning: "Automatique",
@@ -1938,7 +1999,7 @@ export const carData: Car[] = [
     features: ["MBUX nouvelle génération", "Digital Light", "Air Body Control", "Mercedes me"],
     generalInfo: {
       model: "Classe C",
-      doors: "4 portes",
+      doors: "5 portes",
       passengers: "5 places",
       baggage: "3-4 valises",
       airConditioning: "Automatique bi-zone",
@@ -1976,7 +2037,7 @@ export const carData: Car[] = [
   {
     id: "mercedes-classe-e-diesel",
     slug: "mercedes-classe-e-diesel",
-    name: "Mercedes Classe E Diesel",
+    name: "Mercedes Classe E ",
     category: "Berlines premium",
     image: "/cars/mercedes-classe-e-diesel.png",
     price: {
@@ -2002,7 +2063,7 @@ export const carData: Car[] = [
     features: ["AIRMATIC", "MBUX Hyperscreen disponible", "Digital Light", "Mercedes me connect"],
     generalInfo: {
       model: "Classe E Diesel",
-      doors: "4 portes",
+      doors: "5 portes",
       passengers: "5 places",
       baggage: "4 valises",
       airConditioning: "Automatique tri-zone",
@@ -2066,7 +2127,7 @@ export const carData: Car[] = [
     features: ["Design coupé", "MBUX", "AMG Line disponible", "LED High Performance"],
     generalInfo: {
       model: "CLA Coupé",
-      doors: "4 portes",
+      doors: "5 portes",
       passengers: "5 places",
       baggage: "2-3 valises",
       airConditioning: "Automatique",
@@ -2101,6 +2162,183 @@ export const carData: Car[] = [
       comfort: ["Climatisation automatique", "Suspension sport", "Jantes AMG", "Toit panoramique disponible"]
     }
   },
+  {
+  id: "mercedes-gle",
+  slug: "mercedes-gle",
+  name: "Mercedes GLE",
+  category: "SUV / 4x4",
+  image: "/cars/mercedes-gle.png",
+  price: {
+    amount: 1299,
+    currency: "DH",
+    period: "Jour"
+  },
+  transmission: "Automatique",
+  engine: "Diesel",
+  specs: [
+    {
+      icon: "engine",
+      label: "Moteur",
+      value: "Diesel CDI"
+    },
+    {
+      icon: "transmission",
+      label: "Boite",
+      value: "Automatique 9G-TRONIC"
+    }
+  ],
+  description: "Le Mercedes GLE, SUV de luxe alliant confort exceptionnel, technologies avancées et performances remarquables pour tous vos déplacements.",
+  features: ["AIRMATIC", "4MATIC", "MBUX", "Burmester", "LED Intelligent"],
+  generalInfo: {
+    model: "GLE CDI",
+    doors: "5 portes",
+    passengers: "5 places",
+    baggage: "4-5 valises",
+    airConditioning: "Automatique THERMOTRONIC",
+    year: "2024"
+  },
+  serviceFeatures: [
+    {
+      icon: "support",
+      label: "Assistance 24h/24 à Casablanca et aéroport",
+      description: "Service Mercedes-Benz premium"
+    },
+    {
+      icon: "cancel",
+      label: "Annulation gratuite jusqu'à 24h avant",
+      description: "Flexibilité totale pour vos réservations"
+    },
+    {
+      icon: "payment",
+      label: "Réservez en ligne, payez à la livraison",
+      description: "Paiement sécurisé et flexible"
+    }
+  ],
+  equipment: {
+    interior: ["Sièges cuir Artico", "Cockpit numérique 12.3'", "Volant cuir nappa", "Finitions bois", "Éclairage d'ambiance 64 couleurs"],
+    technology: ["MBUX Navigation", "Écran tactile 11.9'", "Mercedes me connect", "Apple CarPlay sans fil", "Android Auto", "Burmester 3D"],
+    safety: ["PRE-SAFE", "Active Brake Assist", "Airbags 9x", "Active Lane Keeping", "Attention Assist", "Parktronic"],
+    comfort: ["AIRMATIC suspension", "THERMOTRONIC tri-zone", "Jantes AMG 20'", "Toit panoramique", "LED Intelligent Light", "Hayon électrique", "Sièges chauffants/ventilés"]
+  }
+},
+{
+  id: "mercedes-glc",
+  slug: "mercedes-glc",
+  name: "Mercedes GLC",
+  category: "SUV / 4x4",
+  image: "/cars/mercedes-glc.png",
+  price: {
+    amount: 999,
+    currency: "DH",
+    period: "Jour"
+  },
+  transmission: "Automatique",
+  engine: "Diesel",
+  specs: [
+    {
+      icon: "engine",
+      label: "Moteur",
+      value: "Diesel CDI"
+    },
+    {
+      icon: "transmission",
+      label: "Boite",
+      value: "Automatique 9G-TRONIC"
+    }
+  ],
+  description: "Le Mercedes GLC, SUV compact premium offrant le parfait équilibre entre agilité urbaine et confort Mercedes-Benz traditionnel.",
+  features: ["4MATIC", "MBUX", "LED High Performance", "DYNAMIC SELECT", "Mirror Package"],
+  generalInfo: {
+    model: "GLC CDI",
+    doors: "5 portes",
+    passengers: "5 places",
+    baggage: "3-4 valises",
+    airConditioning: "Automatique THERMOTRONIC",
+    year: "2024"
+  },
+  serviceFeatures: [
+    {
+      icon: "support",
+      label: "Assistance 24h/24 à Casablanca et aéroport",
+      description: "Service Mercedes-Benz premium"
+    },
+    {
+      icon: "cancel",
+      label: "Annulation gratuite jusqu'à 24h avant",
+      description: "Flexibilité totale pour vos réservations"
+    },
+    {
+      icon: "payment",
+      label: "Réservez en ligne, payez à la livraison",
+      description: "Paiement sécurisé et flexible"
+    }
+  ],
+  equipment: {
+    interior: ["Sièges cuir Artico", "Cockpit numérique 10.25'", "Volant sport cuir", "Finitions aluminium", "Éclairage d'ambiance"],
+    technology: ["MBUX Navigation", "Écran tactile 10.25'", "Mercedes me connect", "Apple CarPlay", "Android Auto", "Système audio premium"],
+    safety: ["PRE-SAFE", "Active Brake Assist", "Airbags 7x", "Active Lane Keeping", "Attention Assist", "Blind Spot Assist"],
+    comfort: ["DYNAMIC SELECT", "THERMOTRONIC bi-zone", "Jantes alliage 18'", "LED High Performance", "Rétroviseurs rabattables", "Sièges chauffants", "Détecteur de pluie"]
+  }
+},
+{
+  id: "hyundai-santa-fe",
+  slug: "hyundai-santa-fe",
+  name: "Hyundai Santa Fe",
+  category: "SUV / 4x4",
+  image: "/cars/hyundai-santa-fe.png",
+  price: {
+    amount: 749,
+    currency: "DH",
+    period: "Jour"
+  },
+  transmission: "Automatique",
+  engine: "Diesel",
+  specs: [
+    {
+      icon: "engine",
+      label: "Moteur",
+      value: "Diesel CRDi"
+    },
+    {
+      icon: "transmission",
+      label: "Boite",
+      value: "Automatique 8 vitesses"
+    }
+  ],
+  description: "Le Hyundai Santa Fe, SUV familial spacieux et polyvalent, offrant confort, sécurité et technologies modernes pour toute la famille.",
+  features: ["SmartSense", "All Terrain", "Écran 12.3'", "7 places", "HTRAC AWD"],
+  generalInfo: {
+    model: "Santa Fe CRDi",
+    doors: "5 portes",
+    passengers: "7 places",
+    baggage: "3-4 valises",
+    airConditioning: "Automatique tri-zone",
+    year: "2024"
+  },
+  serviceFeatures: [
+    {
+      icon: "support",
+      label: "Assistance 24h/24 à Casablanca et aéroport",
+      description: "Service Hyundai premium"
+    },
+    {
+      icon: "cancel",
+      label: "Annulation gratuite jusqu'à 24h avant",
+      description: "Flexibilité totale pour vos réservations"
+    },
+    {
+      icon: "payment",
+      label: "Réservez en ligne, payez à la livraison",
+      description: "Paiement sécurisé et flexible"
+    }
+  ],
+  equipment: {
+    interior: ["Sièges tissu premium", "Tableau de bord numérique 12.3'", "Volant multifonction cuir", "Console centrale", "Éclairage LED intérieur"],
+    technology: ["Écran tactile 12.3'", "Navigation GPS", "Bluelink", "Apple CarPlay sans fil", "Android Auto", "Système audio Bose", "Chargeur sans fil"],
+    safety: ["Hyundai SmartSense", "Autonomous Emergency Braking", "Airbags 9x", "Lane Keeping Assist", "Blind Spot Detection", "Rear Cross Traffic Alert"],
+    comfort: ["Climatisation tri-zone", "HTRAC AWD", "Jantes alliage 19'", "Toit ouvrant panoramique", "Sièges chauffants avant/arrière", "Caméra 360°", "Hayon électrique"]
+  }
+},
   // Additional SUV / 4x4 - Mercedes Vito & Kia Sportage
   {
     id: "mercedes-vito",
@@ -2394,7 +2632,7 @@ export const carData: Car[] = [
       },
       {
         icon: "delivery",
-        label: "Livraison gratuite partout au Maroc",
+        label: "Livraison gratuite à l'aéroport Mohammed V Casablanca",
         description: "Service de livraison premium inclus"
       }
     ],
@@ -2459,7 +2697,7 @@ export const carData: Car[] = [
     },
     {
       icon: "delivery",
-      label: "Livraison gratuite partout au Maroc",
+      label: "Livraison gratuite à l'aéroport Mohammed V Casablanca",
       description: "Service de livraison premium inclus"
     }
   ],
@@ -2523,7 +2761,7 @@ export const carData: Car[] = [
     },
     {
       icon: "delivery",
-      label: "Livraison gratuite partout au Maroc",
+      label: "Livraison gratuite à l'aéroport Mohammed V Casablanca",
       description: "Service de livraison premium inclus"
     }
   ],
@@ -2587,7 +2825,7 @@ export const carData: Car[] = [
     },
     {
       icon: "delivery",
-      label: "Livraison gratuite partout au Maroc",
+      label: "Livraison gratuite à l'aéroport Mohammed V Casablanca",
       description: "Service de livraison premium inclus"
     }
   ],
@@ -2651,7 +2889,7 @@ export const carData: Car[] = [
       },
       {
         icon: "delivery",
-        label: "Livraison gratuite partout au Maroc",
+        label: "Livraison gratuite à l'aéroport Mohammed V Casablanca",
         description: "Praticité incluse pour tous vos déplacements"
       }
     ],
@@ -2663,92 +2901,92 @@ export const carData: Car[] = [
     }
   },
   {
-    "id": "volkswagen-t-roc",
-    "slug": "volkswagen-t-roc",
-    "name": "Volkswagen T-Roc",
-    "category": "SUV / 4x4",
-    "image": "/cars/volkswagen-t-roc.png",
-    "price": {
-      "amount": 749,
-      "currency": "DH",
-      "period": "Jour"
+    id: "volkswagen-t-roc",
+    slug: "volkswagen-t-roc",
+    name: "Volkswagen T-Roc",
+    category: "SUV / 4x4",
+    image: "/cars/volkswagen-t-roc.png",
+    price: {
+      amount: 749,
+      currency: "DH",
+      period: "Jour"
     },
-    "transmission": "Automatique",
-    "engine": "Diesel",
-    "specs": [
+    transmission: "Automatique",
+    engine: "Diesel",
+    specs: [
       {
-        "icon": "engine",
-        "label": "Moteur",
-        "value": "Diesel"
+        icon: "engine",
+        label: "Moteur",
+        value: "Diesel"
       },
       {
-        "icon": "transmission",
-        "label": "Boite",
-        "value": "Automatique"
+        icon: "transmission",
+        label: "Boite",
+        value: "Automatique"
       }
     ],
-    "description": "SUV compact dynamique et polyvalent, parfait pour la ville et les escapades.",
-    "features": ["Design moderne", "Digital Cockpit", "Conduite assistée", "Écran tactile 8'"],
-    "generalInfo": {
-      "model": "T-Roc",
-      "doors": "5 portes",
-      "passengers": "5 places",
-      "baggage": "3 valises",
-      "airConditioning": "Automatique bi-zone",
-      "year": "2024"
+    description: "SUV compact dynamique et polyvalent, parfait pour la ville et les escapades.",
+    features: ["Design moderne", "Digital Cockpit", "Conduite assistée", "Écran tactile 8'"],
+    generalInfo: {
+      model: "T-Roc",
+      doors: "5 portes",
+      passengers: "5 places",
+      baggage: "3 valises",
+      airConditioning: "Automatique bi-zone",
+      year: "2024"
     },
-    "serviceFeatures": [
+    serviceFeatures: [
       {
-        "icon": "support",
-        "label": "Assistance 24h/24",
-        "description": "Conduite en toute tranquillité au Maroc"
+        icon: "support",
+        label: "Assistance 24h/24",
+        description: "Conduite en toute tranquillité au Maroc"
       },
       {
-        "icon": "cancel",
-        "label": "Annulation gratuite jusqu'à 24h avant",
-        "description": "Voyagez sans contraintes"
+        icon: "cancel",
+        label: "Annulation gratuite jusqu'à 24h avant",
+        description: "Voyagez sans contraintes"
       },
       {
-        "icon": "payment",
-        "label": "Réservez en ligne, payez à la livraison",
-        "description": "Flexibilité totale de paiement"
+        icon: "payment",
+        label: "Réservez en ligne, payez à la livraison",
+        description: "Flexibilité totale de paiement"
       },
       {
-        "icon": "delivery",
-        "label": "Livraison gratuite partout au Maroc",
-        "description": "Livraison rapide et incluse"
+        icon: "delivery",
+        label: "Livraison gratuite à l'aéroport Mohammed V Casablanca",
+        description: "Livraison rapide et incluse"
       }
     ],
-    "equipment": {
-      "interior": ["Sièges tissu/cuir", "Volant multifonction", "Éclairage LED intérieur"],
-      "technology": ["Digital Cockpit", "App-Connect", "Écran tactile 8'", "Bluetooth"],
-      "safety": ["ESP", "Airbags multiples", "Détection piétons", "Régulateur adaptatif"],
-      "comfort": ["Climatisation bi-zone", "Sièges confort", "Jantes alliage 17'"]
+    equipment: {
+      interior: ["Sièges tissu/cuir", "Volant multifonction", "Éclairage LED intérieur"],
+      technology: ["Digital Cockpit", "App-Connect", "Écran tactile 8'", "Bluetooth"],
+      safety: ["ESP", "Airbags multiples", "Détection piétons", "Régulateur adaptatif"],
+      comfort: ["Climatisation bi-zone", "Sièges confort", "Jantes alliage 17'"]
     }
   },
   {
-    "id": "volkswagen-tiguan",
-    "slug": "volkswagen-tiguan",
-    "name": "Volkswagen Tiguan",
-    "category": "SUV / 4x4",
-    "image": "/cars/volkswagen-tiguan.png",
-    "price": {
-      "amount": 899,
-      "currency": "DH",
-      "period": "Jour"
+    id: "volkswagen-tiguan",
+    slug: "volkswagen-tiguan",
+    name: "Volkswagen Tiguan",
+    category: "SUV / 4x4",
+    image: "/cars/volkswagen-tiguan.png",
+    price: {
+      amount: 899,
+      currency: "DH",
+      period: "Jour"
     },
-    "transmission": "Automatique",
-    "engine": "Diesel",
-    "specs": [
+    transmission: "Automatique",
+    engine: "Diesel",
+    specs: [
       {
-        "icon": "engine",
-        "label": "Moteur",
-        "value": "Diesel"
+        icon: "engine",
+        label: "Moteur",
+        value: "Diesel"
       },
       {
-        "icon": "transmission",
-        "label": "Boite",
-        "value": "Automatique"
+        icon: "transmission",
+        label: "Boite",
+        value: "Automatique"
       }
     ],
     description: "SUV spacieux et élégant, offrant confort, sécurité et technologie avancée.",
@@ -2779,7 +3017,7 @@ export const carData: Car[] = [
       },
       {
         icon: "delivery",
-        label: "Livraison gratuite partout au Maroc",
+        label: "Livraison gratuite à l'aéroport Mohammed V Casablanca",
         description: "Service pratique et inclus"
       }
     ],

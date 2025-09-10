@@ -44,9 +44,10 @@ const Navbar = () => {
           {/* Logo */}
           <div className="flex-shrink-0">
             <Link href="/" className="block" onClick={closeMobileMenu}>
-              <div className="relative w-40 h-15">
+              
+              <div className="relative w-40 h-15 mt-1.5 flex items-center justify-center">
                 <Image
-                  src="/logo.jpeg"
+                  src="/logo-white.png"
                   alt="BNJ Luxe Logo"
                   fill
                   className="object-contain"
