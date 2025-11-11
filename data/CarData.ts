@@ -60,7 +60,7 @@ export const carData: Car[] = [
     category: "Voitures compactes",
     image: "/cars/dacia-sandero-stepway-manuel.png",
     price: {
-      amount: 329,
+      amount: 269,
       currency: "DH",
       period: "Jour"
     },
@@ -119,7 +119,7 @@ export const carData: Car[] = [
     category: "Voitures compactes",
     image: "/cars/dacia-sandero-stepway-auto.png",
     price: {
-      amount: 399,
+      amount: 329,
       currency: "DH",
       period: "Jour"
     },
@@ -178,7 +178,7 @@ export const carData: Car[] = [
     category: "SUV / 4x4",
     image: "/cars/dacia-duster-extreme.png",
     price: {
-      amount: 599,
+      amount: 399,
       currency: "DH",
       period: "Jour"
     },
@@ -237,7 +237,7 @@ export const carData: Car[] = [
     category: "SUV / 4x4",
     image: "/cars/renault-arkana.png",
     price: {
-      amount: 799,
+      amount: 449,
       currency: "DH",
       period: "Jour"
     },
@@ -298,7 +298,7 @@ export const carData: Car[] = [
     category: "Citadines economique",
     image: "/cars/dacia-sandero-manuel.png",
     price: {
-      amount: 299,
+      amount: 249,
       currency: "DH",
       period: "Jour"
     },
@@ -357,7 +357,7 @@ export const carData: Car[] = [
     category: "Citadines economique",
     image: "/cars/dacia-logan-manuel.png",
     price: {
-      amount: 329,
+      amount: 249,
       currency: "DH",
       period: "Jour"
     },
@@ -418,7 +418,7 @@ export const carData: Car[] = [
     category: "Citadines economique",
     image: "/cars/renault-clio-5-alpine-manuel.png",
     price: {
-      amount: 449,
+      amount: 249,
       currency: "DH",
       period: "Jour"
     },
@@ -477,7 +477,7 @@ export const carData: Car[] = [
     category: "Citadines economique",
     image: "/cars/renault-clio-5-alpine-auto.png",
     price: {
-      amount: 519,
+      amount: 330,
       currency: "DH",
       period: "Jour"
     },
@@ -538,7 +538,7 @@ export const carData: Car[] = [
     category: "SUV / 4x4",
     image: "/cars/renault-austral-hybride.png",
     price: {
-      amount: 899,
+      amount: 549,
       currency: "DH",
       period: "Jour"
     },
@@ -598,7 +598,7 @@ export const carData: Car[] = [
     category: "SUV / 4x4",
     image: "/cars/hyundai-creta.png",
     price: {
-      amount: 649,
+      amount: 399,
       currency: "DH",
       period: "Jour"
     },
@@ -657,7 +657,7 @@ export const carData: Car[] = [
     category: "SUV / 4x4",
     image: "/cars/hyundai-tucson-diesel.png",
     price: {
-      amount: 729,
+      amount: 599,
       currency: "DH",
       period: "Jour"
     },
@@ -718,7 +718,7 @@ export const carData: Car[] = [
     category: "Citadines economique",
     image: "/cars/peugeot-208-hybride.png",
     price: {
-      amount: 479,
+      amount: 269,
       currency: "DH",
       period: "Jour"
     },
@@ -777,7 +777,7 @@ export const carData: Car[] = [
     category: "Citadines economique",
     image: "/cars/peugeot-208-essence.png",
     price: {
-      amount: 429,
+      amount: 329,
       currency: "DH",
       period: "Jour"
     },
@@ -836,7 +836,7 @@ export const carData: Car[] = [
     category: "Citadines economique",
     image: "/cars/hyundai-accent.png",
     price: {
-      amount: 399,
+      amount: 299,
       currency: "DH",
       period: "Jour"
     },
@@ -956,7 +956,7 @@ export const carData: Car[] = [
     category: "Voitures compactes",
     image: "/cars/volkswagen-golf-8-style.png",
     price: {
-      amount: 629,
+      amount: 599,
       currency: "DH",
       period: "Jour"
     },
@@ -1015,7 +1015,7 @@ export const carData: Car[] = [
     category: "Voitures compactes",
     image: "/cars/volkswagen-golf-8-r.png",
     price: {
-      amount: 799,
+      amount: 849,
       currency: "DH",
       period: "Jour"
     },
@@ -1075,7 +1075,7 @@ export const carData: Car[] = [
   category: "Voitures compactes",
   image: "/cars/volkswagen-golf-8-5-r.png",
   price: {
-    amount: 899,
+    amount: 849,
     currency: "DH",
     period: "Jour"
   },
@@ -1136,7 +1136,7 @@ export const carData: Car[] = [
     category: "Voitures compactes",
     image: "/cars/audi-a3-s-line.png",
     price: {
-      amount: 749,
+      amount: 949,
       currency: "DH",
       period: "Jour"
     },
@@ -1196,11 +1196,11 @@ export const carData: Car[] = [
   {
   id: "audi-a3-berline-automatique-diesel",
   slug: "audi-a3-berline-automatique-diesel",
-  name: "Audi A3 Berline",
+  name: "Audi A3 S-Line Berline",
   category: "Berlines premium",
   image: "/cars/audi-a3-berline-automatique-diesel.png",
   price: {
-    amount: 649,
+    amount: 899,
     currency: "DH",
     period: "Jour"
   },
@@ -1261,7 +1261,7 @@ export const carData: Car[] = [
     category: "SUV / 4x4",
     image: "/cars/audi-q3-s-line.png",
     price: {
-      amount: 899,
+      amount: 1399,
       currency: "DH",
       period: "Jour"
     },
@@ -1327,7 +1327,7 @@ export const carData: Car[] = [
     category: "Voitures de luxe",
     image: "/cars/audi-q8-s-line.png",
     price: {
-      amount: 1899,
+      amount: 2199,
       currency: "DH",
       period: "Jour"
     },
@@ -1398,7 +1398,7 @@ export const carData: Car[] = [
     category: "SUV / 4x4",
     image: "/cars/volkswagen-touareg-normal.png",
     price: {
-      amount: 1099,
+      amount: 999,
       currency: "DH",
       period: "Jour"
     },
@@ -1462,7 +1462,7 @@ export const carData: Car[] = [
     category: "SUV / 4x4",
     image: "/cars/volkswagen-touareg-extreme.png",
     price: {
-      amount: 1299,
+      amount: 1199,
       currency: "DH",
       period: "Jour"
     },
@@ -1526,7 +1526,7 @@ export const carData: Car[] = [
     category: "SUV / 4x4",
     image: "/cars/volkswagen-touareg-r-line.png",
     price: {
-      amount: 1399,
+      amount: 1299,
       currency: "DH",
       period: "Jour"
     },
@@ -1592,7 +1592,7 @@ export const carData: Car[] = [
     category: "SUV / 4x4",
     image: "/cars/range-rover-evoque.png",
     price: {
-      amount: 1199,
+      amount: 899,
       currency: "DH",
       period: "Jour"
     },
@@ -1656,7 +1656,7 @@ export const carData: Car[] = [
     category: "SUV / 4x4",
     image: "/cars/range-rover-sport.png",
     price: {
-      amount: 1699,
+      amount: 2499,
       currency: "DH",
       period: "Jour"
     },
@@ -1722,7 +1722,7 @@ export const carData: Car[] = [
     category: "Voitures de luxe",
     image: "/cars/range-rover-vogue.png",
     price: {
-      amount: 2299,
+      amount: 4199,
       currency: "DH",
       period: "Jour"
     },
@@ -1793,7 +1793,7 @@ export const carData: Car[] = [
     category: "SUV / 4x4",
     image: "/cars/cupra-formentor.png",
     price: {
-      amount: 799,
+      amount: 749,
       currency: "DH",
       period: "Jour"
     },
@@ -1853,7 +1853,7 @@ export const carData: Car[] = [
     category: "Voitures compactes",
     image: "/cars/mercedes-classe-a.png",
     price: {
-      amount: 599,
+      amount: 949,
       currency: "DH",
       period: "Jour"
     },
@@ -1912,7 +1912,7 @@ export const carData: Car[] = [
     category: "Berlines premium",
     image: "/cars/mercedes-classe-a-berline.png",
     price: {
-      amount: 649,
+      amount: 1049,
       currency: "DH",
       period: "Jour"
     },
@@ -1977,7 +1977,7 @@ export const carData: Car[] = [
     category: "Berlines premium",
     image: "/cars/mercedes-classe-c.png",
     price: {
-      amount: 899,
+      amount: 1399,
       currency: "DH",
       period: "Jour"
     },
@@ -2041,7 +2041,7 @@ export const carData: Car[] = [
     category: "Berlines premium",
     image: "/cars/mercedes-classe-e-diesel.png",
     price: {
-      amount: 1299,
+      amount: 1599,
       currency: "DH",
       period: "Jour"
     },
@@ -2105,7 +2105,7 @@ export const carData: Car[] = [
     category: "Berlines premium",
     image: "/cars/mercedes-cla.png",
     price: {
-      amount: 749,
+      amount: 1199,
       currency: "DH",
       period: "Jour"
     },
@@ -2169,7 +2169,7 @@ export const carData: Car[] = [
   category: "SUV / 4x4",
   image: "/cars/mercedes-gle.png",
   price: {
-    amount: 1299,
+    amount: 2300,
     currency: "DH",
     period: "Jour"
   },
@@ -2228,7 +2228,7 @@ export const carData: Car[] = [
   category: "SUV / 4x4",
   image: "/cars/mercedes-glc.png",
   price: {
-    amount: 999,
+    amount: 1899,
     currency: "DH",
     period: "Jour"
   },
@@ -2287,7 +2287,7 @@ export const carData: Car[] = [
   category: "SUV / 4x4",
   image: "/cars/hyundai-santa-fe.png",
   price: {
-    amount: 749,
+    amount: 849,
     currency: "DH",
     period: "Jour"
   },
@@ -2347,7 +2347,7 @@ export const carData: Car[] = [
     category: "SUV / 4x4",
     image: "/cars/mercedes-vito.png",
     price: {
-      amount: 699,
+      amount: 1399,
       currency: "DH",
       period: "Jour"
     },
@@ -2586,7 +2586,7 @@ export const carData: Car[] = [
     category: "Voitures de luxe",
     image: "/cars/porsche-macan.png",
     price: {
-      amount: 1799,
+      amount: 1999,
       currency: "DH",
       period: "Jour"
     },
@@ -2651,7 +2651,7 @@ export const carData: Car[] = [
   category: "Voitures de luxe",
   image: "/cars/porsche-macan-s.png",
   price: {
-    amount: 2099,
+    amount: 2199,
     currency: "DH",
     period: "Jour"
   },
@@ -2715,7 +2715,7 @@ export const carData: Car[] = [
   category: "Voitures de luxe",
   image: "/cars/porsche-macan-t.png",
   price: {
-    amount: 1999,
+    amount: 2349,
     currency: "DH",
     period: "Jour"
   },
@@ -2779,7 +2779,7 @@ export const carData: Car[] = [
   category: "Voitures de luxe",
   image: "/cars/porsche-macan-gts.png",
   price: {
-    amount: 2399,
+    amount: 2999,
     currency: "DH",
     period: "Jour"
   },
@@ -2843,7 +2843,7 @@ export const carData: Car[] = [
     category: "SUV / 4x4",
     image: "/cars/hyundai-staria.png",
     price: {
-      amount: 899,
+      amount: 1199,
       currency: "DH",
       period: "Jour"
     },
@@ -2907,7 +2907,7 @@ export const carData: Car[] = [
     category: "SUV / 4x4",
     image: "/cars/volkswagen-t-roc.png",
     price: {
-      amount: 749,
+      amount: 649,
       currency: "DH",
       period: "Jour"
     },
