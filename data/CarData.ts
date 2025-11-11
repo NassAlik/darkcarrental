@@ -414,7 +414,7 @@ export const carData: Car[] = [
   {
     id: "renault-clio-5-alpine-manuel",
     slug: "renault-clio-5-alpine-manuel",
-    name: "Renault Clio 5 Alpine Manuel",
+    name: "Renault Clio 5 Manuel",
     category: "Citadines economique",
     image: "/cars/renault-clio-5-alpine-manuel.png",
     price: {
@@ -436,10 +436,10 @@ export const carData: Car[] = [
         value: "Manuelle"
       }
     ],
-    description: "Clio sportive avec finition Alpine, alliant performance et style distinctif.",
-    features: ["Finition Alpine", "Jantes alliage spécifiques", "Sièges sport", "Échappement sport"],
+    description: "Clio sportive avec finition, alliant performance et style distinctif.",
+    features: ["Finition normal", "Jantes alliage spécifiques", "Sièges sport", "Échappement sport"],
     generalInfo: {
-      model: "Clio 5 Alpine",
+      model: "Clio 5",
       doors: "5 portes",
       passengers: "5 places",
       baggage: "2 valises",
@@ -450,7 +450,7 @@ export const carData: Car[] = [
       {
         icon: "support",
         label: "Assistance 24h/24 à Casablanca et aéroport",
-        description: "Support technique Alpine spécialisé"
+        description: "Support technique spécialisé"
       },
       {
         icon: "cancel",
@@ -464,16 +464,16 @@ export const carData: Car[] = [
       }
     ],
     equipment: {
-      interior: ["Sièges sport Alpine", "Volant sport cuir", "Pédalier aluminium", "Finitions Alpine"],
+      interior: ["Sièges sport", "Volant sport cuir", "Pédalier aluminium", "Finitions"],
       technology: ["R-LINK Evolution", "Écran 9.3'", "Apple CarPlay", "Android Auto", "Bose Audio"],
       safety: ["ABS/ESP", "Airbags multiples", "Feux LED", "Régulateur adaptatif"],
-      comfort: ["Climatisation automatique", "Jantes alliage Alpine", "Vitres teintées", "Échappement sport"]
+      comfort: ["Climatisation automatique", "Jantes alliage", "Vitres teintées", "Échappement sport"]
     }
   },
   {
     id: "renault-clio-5-alpine-auto",
     slug: "renault-clio-5-alpine-automatique",
-    name: "Renault Clio 5 Alpine Automatique",
+    name: "Renault Clio 5 Automatique",
     category: "Citadines economique",
     image: "/cars/renault-clio-5-alpine-auto.png",
     price: {
@@ -495,10 +495,10 @@ export const carData: Car[] = [
         value: "Automatique"
       }
     ],
-    description: "Clio Alpine avec transmission automatique pour un parfait équilibre entre sport et confort.",
-    features: ["Finition Alpine", "Boîte automatique", "Sièges sport", "Échappement sport"],
+    description: "Clio avec transmission automatique pour un parfait équilibre entre sport et confort.",
+    features: ["Finition ", "Boîte automatique", "Sièges sport", "Échappement sport"],
     generalInfo: {
-      model: "Clio 5 Alpine",
+      model: "Clio 5",
       doors: "5 portes",
       passengers: "5 places",
       baggage: "2 valises",
@@ -509,7 +509,7 @@ export const carData: Car[] = [
       {
         icon: "support",
         label: "Assistance 24h/24 à Casablanca et aéroport",
-        description: "Support technique Alpine spécialisé"
+        description: "Support technique spécialisé"
       },
       {
         icon: "cancel",
@@ -523,10 +523,10 @@ export const carData: Car[] = [
       }
     ],
     equipment: {
-      interior: ["Sièges sport Alpine", "Volant sport cuir", "Pédalier aluminium", "Finitions Alpine"],
+      interior: ["Sièges sport", "Volant sport cuir", "Pédalier aluminium", "Finitions "],
       technology: ["R-LINK Evolution", "Écran 9.3'", "Apple CarPlay", "Android Auto", "Bose Audio"],
       safety: ["ABS/ESP", "Airbags multiples", "Feux LED", "Régulateur adaptatif"],
-      comfort: ["Climatisation automatique", "Boîte automatique", "Jantes alliage Alpine", "Échappement sport"]
+      comfort: ["Climatisation automatique", "Boîte automatique", "Jantes alliage ", "Échappement sport"]
     }
   },
 
@@ -534,7 +534,7 @@ export const carData: Car[] = [
   {
     id: "renault-austral-hybride",
     slug: "renault-austral-hybride",
-    name: "Renault Austral",
+    name: "Renault Austral Alpine",
     category: "SUV / 4x4",
     image: "/cars/renault-austral-hybride.png",
     price: {
